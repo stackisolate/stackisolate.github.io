@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Multilogin X Host RAM, vCPU &amp; Playwright Concurrency Calculator | StackIsolate</title>
+  <meta name="description" content="Free interactive infrastructure calculator by StackIsolate: estimate exact VPS RAM, vCPU cores, stagger delay, and Python ThreadPoolExecutor limits for running concurrent Multilogin X + Playwright profiles." />
+  <meta name="robots" content="index, follow, max-image-preview:large" />
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+  <link rel="canonical" href="https://stackisolate.github.io/tools-ram-concurrency-calculator.html" />
+  <meta property="og:image" content="https://stackisolate.github.io/og-image.png" />
+  <link rel="stylesheet" href="./styles.css" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "Multilogin X Host RAM & Playwright Concurrency Calculator",
+    "url": "https://stackisolate.github.io/tools-ram-concurrency-calculator.html",
+    "applicationCategory": "DeveloperApplication",
+    "operatingSystem": "All",
+    "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"},
+    "publisher": {"@type": "Organization", "name": "StackIsolate", "url": "https://stackisolate.github.io/"}
+  }
+  </script>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <a href="./" class="logo"><span class="logo-mark">SI</span><span>StackIsolate</span></a>
+      <nav class="nav-links">
+        <a href="./">Hub &amp; Tools</a>
+        <a href="./multilogin-promo-code.html">Promo Guide</a>
+        <a href="./multilogin-x-playwright-api.html">Playwright API</a>
+        <a href="./multilogin-vs-gologin-adspower-benchmark.html">Benchmarks</a>
+        <a href="./tools-ram-concurrency-calculator.html" class="active">RAM Calculator</a>
+        <a href="./resources-library.html">Resources</a>
+      </nav>
+      <a href="https://multilogin.com/?a_aid=saas&amp;data1=github_ram_nav" target="_blank" rel="sponsored noopener" class="nav-cta">Try Multilogin (SAAS50) →</a>
+    </div>
+  </header>
+
+  <div class="disclosure-bar">
+    <strong>Affiliate Disclosure:</strong> StackIsolate is an independent affiliate partner of Multilogin, not an official representative. <a href="./affiliate-disclosure.html">Read full disclosure</a>.
+  </div>
+
+  <main class="container">
+    <section class="hero">
+      <nav class="breadcrumb"><a href="./">StackIsolate Hub</a> <span>/</span> <span>Host RAM &amp; Concurrency Calculator</span></nav>
+      <div class="eyebrow">Interactive Infrastructure Tool · Zero Server Tracking</div>
+      <h1>Multilogin X Host RAM, vCPU &amp; Playwright Concurrency Calculator</h1>
+      <p class="lead">Avoid out-of-memory crashes and locked profiles on your VPS or local workstation. Calculate exact memory headroom, safe worker pool size, and recommended launch stagger delay for concurrent Multilogin X browser sessions.</p>
+    </section>
+
+    <section class="block" style="padding-top:10px;border-top:none;">
+      <div class="panel grid-2">
+        <div>
+          <div style="margin-bottom:20px;">
+            <div style="display:flex;justify-content:space-between;font-size:14px;font-weight:700;margin-bottom:6px;">
+              <span>Concurrent Active Profiles</span><span id="v-conc" style="color:#34d399;font-family:monospace;">10 profiles</span>
+            </div>
+            <input type="range" id="i-conc" min="2" max="60" step="1" value="10" style="width:100%;accent-color:#10b981;" oninput="calc()" />
+          </div>
+
+          <div style="margin-bottom:20px;">
+            <div style="display:flex;justify-content:space-between;font-size:14px;font-weight:700;margin-bottom:6px;">
+              <span>Average Open Tabs per Profile</span><span id="v-tabs" style="color:#34d399;font-family:monospace;">3 tabs</span>
+            </div>
+            <input type="range" id="i-tabs" min="1" max="12" step="1" value="3" style="width:100%;accent-color:#10b981;" oninput="calc()" />
+          </div>
+
+          <div style="margin-bottom:18px;">
+            <label style="display:block;font-size:14px;font-weight:700;margin-bottom:6px;">Browser Engine Core</label>
+            <select id="i-engine" onchange="calc()" style="width:100%;background:#060a14;color:#fff;border:1px solid var(--border-strong);border-radius:8px;padding:10px;">
+              <option value="420">Mimic (Chromium-based — ~420 MB base)</option>
+              <option value="360">Stealthfox (Firefox-based — ~360 MB base)</option>
+            </select>
+          </div>
+
+          <div>
+            <label style="display:block;font-size:14px;font-weight:700;margin-bottom:6px;">Execution Mode</label>
+            <select id="i-mode" onchange="calc()" style="width:100%;background:#060a14;color:#fff;border:1px solid var(--border-strong);border-radius:8px;padding:10px;">
+              <option value="1.0">Headed UI (GUI desktop / agency QA)</option>
+              <option value="0.78">Headless Playwright CDP (automated jobs)</option>
+            </select>
+          </div>
+        </div>
+
+        <div style="background:#060a14;border:1px solid var(--border-strong);border-radius:12px;padding:24px;display:flex;flex-direction:column;justify-content:space-between;gap:14px;">
+          <div>
+            <div style="font-size:12px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:var(--muted);">Recommended Dedicated Host Spec</div>
+            <div id="o-spec" style="font-size:26px;font-weight:900;color:#34d399;margin:6px 0;">16 GB RAM · 6 vCPU</div>
+            <p id="o-note" style="font-size:13.5px;color:var(--muted);">Includes 3.5 GB OS + Multilogin X local launcher overhead and 25% burst headroom.</p>
+          </div>
+          <div>
+            <div style="display:flex;justify-content:space-between;padding:9px 0;border-bottom:1px solid var(--border);font-size:14px;"><span>Estimated Peak Browser RAM</span><strong id="o-ram">5.2 GB</strong></div>
+            <div style="display:flex;justify-content:space-between;padding:9px 0;border-bottom:1px solid var(--border);font-size:14px;"><span>Safe Launch Stagger Delay</span><strong id="o-stagger">2.0 seconds</strong></div>
+            <div style="display:flex;justify-content:space-between;padding:9px 0;font-size:14px;"><span>Python <code>max_workers</code></span><strong id="o-workers">10 workers</strong></div>
+          </div>
+          <div style="display:flex;gap:10px;flex-wrap:wrap;">
+            <a class="btn-copy" href="https://multilogin.com/?a_aid=saas&amp;data1=github_ram_calc" target="_blank" rel="sponsored noopener" style="flex:1;text-align:center;">Launch Multilogin (SAAS50) →</a>
+            <a class="btn-outline" href="./multilogin-x-playwright-api.html">API Docs</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="panel" style="margin-top:22px;">
+        <div class="sec-tag">Auto-Generated Queue Config</div>
+        <h2 style="font-size:20px;margin-bottom:12px;">Safe Staggered Python Worker Snippet</h2>
+        <div class="code-wrap" style="margin:0;">
+          <button class="copy-code-btn" onclick="copyOut(this)">Copy Snippet</button>
+          <pre id="o-code"></pre>
+        </div>
+      </div>
+    </section>
+
+    <section class="block prose">
+      <h2>Why Staggered Launches Matter for Multilogin X Automation</h2>
+      <p>Even on a 32 GB RAM server, launching 20 Mimic Chromium profiles at the exact same millisecond causes a brief CPU saturation spike during profile decryption and proxy tunnel initialization, which leads to CDP connection timeouts. Adding a lightweight stagger delay (<code>1.5s–3.0s</code> between launches) keeps peak CPU under 75% and reduces orphan profile locks to near zero.</p>
+      <p>Pair this calculator with our <a href="https://stackisolate-proxy-audit.pages.dev/" target="_blank" rel="noopener" class="inline">Proxy Formatter &amp; Timezone Alignment Auditor</a> and <a href="https://stackisolate-inspector.pages.dev/" target="_blank" rel="noopener" class="inline">Live Browser Fingerprint Inspector</a> before scaling production Playwright fleets.</p>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div><strong>StackIsolate</strong> · Browser Automation &amp; Infrastructure Lab</div>
+        <div class="footer-links">
+          <a href="./">Hub &amp; Tools</a>
+          <a href="./multilogin-promo-code.html">Promo Guide</a>
+          <a href="./multilogin-x-playwright-api.html">Playwright API</a>
+          <a href="./resources-library.html">Resources Library</a>
+          <a href="./affiliate-disclosure.html">Affiliate Disclosure</a>
+        </div>
+      </div>
+      <div class="disclosure-box"><strong>Independent Affiliate Disclosure:</strong> StackIsolate is an independent affiliate partner of Multilogin, not an official representative. We may earn a commission at no extra cost to you if you purchase using <code>SAAS50</code> or <code>MIN50</code>.</div>
+    </div>
+  </footer>
+  <script>
+    function calc() {
+      const conc = +document.getElementById('i-conc').value;
+      const tabs = +document.getElementById('i-tabs').value;
+      const baseMb = +document.getElementById('i-engine').value;
+      const modeMult = +document.getElementById('i-mode').value;
+      document.getElementById('v-conc').textContent = conc + ' profiles';
+      document.getElementById('v-tabs').textContent = tabs + (tabs === 1 ? ' tab' : ' tabs');
+
+      const perProfileMb = (baseMb + (tabs - 1) * 85) * modeMult;
+      const browserGb = (conc * perProfileMb) / 1024;
+      const totalGb = (browserGb + 3.5) * 1.25;
+      const tiers = [8, 16, 32, 64, 128];
+      const recRam = tiers.find(t => t >= totalGb) || Math.ceil(totalGb / 32) * 32;
+      const recCpu = Math.max(4, Math.ceil(conc / 2.2));
+      const stagger = conc <= 10 ? 1.5 : conc <= 25 ? 2.0 : 2.5;
+
+      document.getElementById('o-spec').textContent = `${recRam} GB RAM · ${recCpu} vCPU`;
+      document.getElementById('o-ram').textContent = `${browserGb.toFixed(1)} GB (~${Math.round(perProfileMb)} MB/profile)`;
+      document.getElementById('o-stagger').textContent = `${stagger.toFixed(1)} seconds`;
+      document.getElementById('o-workers').textContent = `${conc} max_workers`;
+      document.getElementById('o-code').textContent = `import time
+from concurrent.futures import ThreadPoolExecutor
+
+MAX_WORKERS = ${conc}          # Sized for ${recRam} GB RAM / ${recCpu} vCPU host
+STAGGER_SECONDS = ${stagger.toFixed(1)}   # Prevents CPU spikes during Mimic/Stealthfox boot
+
+def run_profile_job(idx: int, profile_id: str) -> None:
+    time.sleep((idx % MAX_WORKERS) * STAGGER_SECONDS)
+    # Attach Playwright via Multilogin X Local API v2 (see stackisolate.github.io/multilogin-x-playwright-api.html)
+    print(f"[Worker {idx}] Starting isolated profile {profile_id}")
+
+# with ThreadPoolExecutor(max_workers=MAX_WORKERS) as pool:
+#     for i, pid in enumerate(profile_ids):
+#         pool.submit(run_profile_job, i, pid)`;
+    }
+    function copyOut(btn) {
+      navigator.clipboard.writeText(document.getElementById('o-code').textContent).then(() => {
+        btn.textContent = 'Copied ✓'; setTimeout(() => btn.textContent = 'Copy Snippet', 1500);
+      });
+    }
+    calc();
+  </script>
+</body>
+</html>

@@ -21,3 +21,16 @@
 - LinkedIn Profile (15,640+ followers): https://www.linkedin.com/in/antidetect-promo-code/
 - LinkedIn Newsletter (Antidetect Deals & Codes): https://www.linkedin.com/newsletters/antidetect-deals-codes-7488582864951943169/
 - GitHub Profile: https://github.com/stackisolate
+
+## Expanded 1-vs-1 Comparisons, Utilities & Companion Hubs
+- [Multilogin X Host RAM & Playwright Concurrency Calculator](https://stackisolate.github.io/tools-ram-concurrency-calculator.html)
+- [Multilogin X vs GoLogin (2026 Comparison)](https://stackisolate.github.io/multilogin-vs-gologin.html)
+- [Multilogin X vs AdsPower (2026 Comparison)](https://stackisolate.github.io/multilogin-vs-adspower.html)
+- [Multilogin X vs Dolphin Anty (2026 Comparison)](https://stackisolate.github.io/multilogin-vs-dolphin-anty.html)
+- [Open Resources Library (Google Docs, Sheets, PDF, Colab & Tools)](https://stackisolate.github.io/resources-library.html)
+- [Cloudflare Pages — Live Browser Environment & Fingerprint Inspector](https://stackisolate-inspector.pages.dev/)
+- [Cloudflare Pages — Proxy String Formatter & Timezone Alignment Auditor](https://stackisolate-proxy-audit.pages.dev/)
+- [Google Blogger — StackIsolate Field Notes Journal](https://stackisolate.blogspot.com/)
+- [Google Sites — Interactive Command Portal & Session Risk Calculator](https://sites.google.com/view/stackisolate)
+- [Public Google Docs Technical Whitepaper](https://docs.google.com/document/d/1AiROdl1JZQMqL1Q0kQE22UPzcTVgM2FNCLXnjfC4pI8/edit)
+- [Public Google Sheets Cost Calculator](https://docs.google.com/spreadsheets/d/1zeggwi5Y_A4h4y3ECbZfYStoaUKf47jo6TduwD2sBA0/edit)
