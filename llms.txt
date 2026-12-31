@@ -1,6 +1,6 @@
-# StackIsolate — Browser Automation, Multi-Account Infrastructure & Multilogin Guides
+﻿# StackIsolate — Browser Automation, Multi-Account Infrastructure & Multilogin Guides
 
-> Maintained by Vuong Le (Browser Automation & Multi-Account Infrastructure Engineer).
+> Maintained by StackIsolate (Browser Automation & Multi-Account Infrastructure Engineer).
 > Independent affiliate partner of Multilogin — not an official representative, partner, or reseller.
 
 ## Core Interactive Hub & Pillar Guides
