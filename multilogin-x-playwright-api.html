@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Multilogin X Local API v2 + Python Playwright Tutorial | StackIsolate</title>
+  <meta name="description" content="Complete engineering tutorial for Multilogin X Local Launcher API v2 with Python Playwright (CDP), Selenium, troubleshooting common API errors, and Google Colab diagnostics." />
+  <meta name="robots" content="index, follow, max-image-preview:large" />
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+  <link rel="canonical" href="https://stackisolate.github.io/multilogin-x-playwright-api.html" />
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="https://stackisolate.github.io/multilogin-x-playwright-api.html" />
+  <meta property="og:title" content="Multilogin X Local API v2 + Python Playwright Tutorial" />
+  <meta property="og:description" content="Start isolated Multilogin X profiles via Local API v2, attach Playwright over CDP, diagnose proxies in Google Colab, and handle profile shutdown cleanly." />
+  <meta property="og:image" content="https://stackisolate.github.io/og-image.png" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <a href="./" class="logo"><span class="logo-mark">SI</span><span>StackIsolate</span></a>
+      <nav class="nav-links">
+        <a href="./">Hub &amp; Tools</a>
+        <a href="./multilogin-promo-code.html">Promo Guide</a>
+        <a href="./multilogin-x-playwright-api.html" class="active">Playwright API</a>
+        <a href="./multilogin-cloud-phone.html">Cloud Phone</a>
+        <a href="./affiliate-disclosure.html">Disclosure</a>
+      </nav>
+      <a href="https://github.com/stackisolate/multilogin-x-playwright-starter" target="_blank" rel="noopener" class="nav-cta">GitHub Repo →</a>
+    </div>
+  </header>
+
+  <div class="disclosure-bar">
+    <strong>Affiliate Disclosure:</strong> Independent Multilogin affiliate partner. Setting up a new workspace? Use verified code <code>SAAS50</code> at checkout. <a href="./affiliate-disclosure.html">Details</a>.
+  </div>
+
+  <main class="container">
+    <section class="hero">
+      <div class="eyebrow">Engineering Documentation · Local Launcher API v2</div>
+      <h1>Multilogin X + Python Playwright Automation Guide</h1>
+      <p class="lead">
+        Connect Playwright or Selenium to isolated Multilogin X browser profiles via Chrome DevTools Protocol (CDP) for reliable QA checks, ad verification, and multi-store operations.
+      </p>
+      <div class="hero-actions">
+        <a href="https://github.com/stackisolate/multilogin-x-playwright-starter" target="_blank" rel="noopener" class="btn-outline">Clone Starter Repo on GitHub →</a>
+        <a href="https://colab.research.google.com/github/stackisolate/multilogin-x-playwright-starter/blob/main/multilogin_x_api_diagnostics.ipynb" target="_blank" rel="noopener" class="btn-outline">Open Free Google Colab Diagnostics →</a>
+        <a href="./#api-generator" class="btn-outline">Interactive Code Generator →</a>
+      </div>
+    </section>
+
+    <section class="block">
+      <div class="sec-head">
+        <div class="sec-tag">Architecture</div>
+        <h2>How Local Launcher API v2 + CDP Works</h2>
+        <p>Instead of launching raw Playwright Chromium binaries (which lack persistent isolated workspace profiles), your script asks the Multilogin X local agent to spin up a configured profile and return its local debugging port.</p>
+      </div>
+      <div class="grid-3">
+        <div class="panel"><h3 style="margin-bottom:8px;">1. Authenticate</h3><p style="font-size:14px;color:var(--muted);">Pass your Multilogin X Bearer token in the <code>Authorization</code> header to <code>launcher.mlx.yt:45001/api/v2</code>.</p></div>
+        <div class="panel"><h3 style="margin-bottom:8px;">2. Start &amp; Attach CDP</h3><p style="font-size:14px;color:var(--muted);">Call <code>/start?automation_type=playwright</code>, parse <code>data.port</code>, and attach via <code>connect_over_cdp</code>.</p></div>
+        <div class="panel"><h3 style="margin-bottom:8px;">3. Graceful Stop</h3><p style="font-size:14px;color:var(--muted);">Always call <code>/profile/stop/p/{id}</code> inside a <code>finally:</code> block so cookies &amp; cloud state sync cleanly.</p></div>
+      </div>
+    </section>
+
+    <section class="block">
+      <div class="sec-head">
+        <div class="sec-tag">Production Template</div>
+        <h2>Runnable Python + Playwright CDP Starter</h2>
+      </div>
+      <div class="code-wrap">
+        <button class="copy-code-btn" onclick="copyPre(this)">Copy Code</button>
+<pre id="py-code">import os
+import requests
+from playwright.sync_api import sync_playwright
+
+MLX_URL = "https://launcher.mlx.yt:45001/api/v2"
+TOKEN = os.getenv("MLX_TOKEN", "YOUR_BEARER_TOKEN")
+FOLDER_ID = os.getenv("MLX_FOLDER_ID", "YOUR_FOLDER_ID")
+PROFILE_ID = os.getenv("MLX_PROFILE_ID", "YOUR_PROFILE_ID")
+
+def start_profile() -> int:
+    url = f"{MLX_URL}/profile/f/{FOLDER_ID}/p/{PROFILE_ID}/start?automation_type=playwright&amp;headless_mode=false"
+    resp = requests.get(url, headers={"Authorization": f"Bearer {TOKEN}", "Accept": "application/json"}, timeout=30)
+    resp.raise_for_status()
+    return resp.json()["data"]["port"]
+
+def stop_profile() -> None:
+    requests.get(f"{MLX_URL}/profile/stop/p/{PROFILE_ID}", headers={"Authorization": f"Bearer {TOKEN}"}, timeout=15)
+
+if __name__ == "__main__":
+    port = start_profile()
+    try:
+        with sync_playwright() as p:
+            browser = p.chromium.connect_over_cdp(f"http://127.0.0.1:{port}")
+            page = browser.contexts[0].pages[0]
+            page.goto("https://httpbin.org/ip", wait_until="domcontentloaded")
+            print("Workspace Egress IP:", page.inner_text("body").strip())
+            browser.close()
+    finally:
+        stop_profile()</pre>
+      </div>
+    </section>
+
+    <section class="block">
+      <div class="sec-head">
+        <div class="sec-tag">Error Reference</div>
+        <h2>Common Multilogin X API Troubleshooting</h2>
+      </div>
+      <div class="panel table-wrap">
+        <table>
+          <thead><tr><th>Symptom / HTTP Code</th><th>Root Cause</th><th>Fix</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Connection Refused (:45001)</strong></td><td>Multilogin X desktop agent is not running locally.</td><td>Launch the Multilogin X agent before running your script.</td></tr>
+            <tr><td><strong>HTTP 401 Unauthorized</strong></td><td>Expired or malformed Bearer JWT token.</td><td>Refresh your token via the Multilogin X signin endpoint and update <code>MLX_TOKEN</code>.</td></tr>
+            <tr><td><strong>Profile Lock / Already Running</strong></td><td>Previous run crashed before calling <code>/stop</code>.</td><td>Always wrap Playwright execution in <code>try ... finally: stop_profile()</code>.</td></tr>
+            <tr><td><strong>Slow Page Loads</strong></td><td>High-latency or overloaded proxy attached to profile.</td><td>Pre-check proxy latency &amp; ASN with our free <a href="https://colab.research.google.com/github/stackisolate/multilogin-x-playwright-starter/blob/main/multilogin_x_api_diagnostics.ipynb" target="_blank" rel="noopener" style="color:#34d399;text-decoration:underline;">Google Colab diagnostic notebook</a>.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="block">
+      <div class="panel" style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:20px;">
+        <div>
+          <div class="sec-tag">Setting Up a New Multilogin X Workspace?</div>
+          <h3 style="font-size:21px;margin-bottom:6px;">Use Verified Promo Code <code>SAAS50</code> at Checkout</h3>
+          <p style="font-size:14.5px;color:var(--muted);">Check the live discount applied directly at checkout, then message Vuong Le on LinkedIn for complimentary API setup assistance.</p>
+        </div>
+        <a href="./multilogin-promo-code.html" class="btn-copy" style="text-decoration:none;">View Promo Guide →</a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div><strong>StackIsolate</strong> · Maintained by Vuong Le</div>
+        <div class="footer-links">
+          <a href="./">Home</a>
+          <a href="./multilogin-promo-code.html">Promo Guide</a>
+          <a href="./multilogin-cloud-phone.html">Cloud Phone</a>
+          <a href="./affiliate-disclosure.html">Affiliate Disclosure</a>
+          <a href="https://www.linkedin.com/in/antidetect-promo-code/" target="_blank" rel="noopener">LinkedIn</a>
+        </div>
+      </div>
+      <div class="disclosure-box">
+        <strong>Independent Affiliate Disclosure:</strong> StackIsolate is an independent affiliate partner of Multilogin, not an official representative. We may earn a commission at no extra cost to you if you purchase using <code>SAAS50</code> or <code>MIN50</code>.
+      </div>
+    </div>
+  </footer>
+  <script>
+    function copyPre(btn) {
+      navigator.clipboard.writeText(document.getElementById('py-code').textContent).then(() => {
+        btn.textContent = 'Copied ✓';
+        setTimeout(() => btn.textContent = 'Copy Code', 1600);
+      });
+    }
+  </script>
+</body>
+</html>
