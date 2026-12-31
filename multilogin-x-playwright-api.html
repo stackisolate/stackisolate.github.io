@@ -3,17 +3,41 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Multilogin X Local API v2 + Python Playwright Tutorial | StackIsolate</title>
-  <meta name="description" content="Complete engineering tutorial for Multilogin X Local Launcher API v2 with Python Playwright (CDP), Selenium, troubleshooting common API errors, and Google Colab diagnostics." />
-  <meta name="robots" content="index, follow, max-image-preview:large" />
+  <title>Multilogin X Local API v2 + Python Playwright Engineering Guide | StackIsolate</title>
+  <meta name="description" content="Complete engineering reference for Multilogin X Local Launcher API v2 with Python Playwright (CDP), retry/lock recovery patterns, RAM concurrency sizing, and error troubleshooting." />
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
   <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
   <link rel="canonical" href="https://stackisolate.github.io/multilogin-x-playwright-api.html" />
   <meta property="og:type" content="article" />
   <meta property="og:url" content="https://stackisolate.github.io/multilogin-x-playwright-api.html" />
-  <meta property="og:title" content="Multilogin X Local API v2 + Python Playwright Tutorial" />
-  <meta property="og:description" content="Start isolated Multilogin X profiles via Local API v2, attach Playwright over CDP, diagnose proxies in Google Colab, and handle profile shutdown cleanly." />
+  <meta property="og:title" content="Multilogin X Local API v2 + Python Playwright Engineering Guide" />
+  <meta property="og:description" content="Architecture diagram, Local Launcher API v2 endpoints, production Python Playwright CDP wrapper, host RAM sizing, and error playbook." />
   <meta property="og:image" content="https://stackisolate.github.io/og-image.png" />
   <link rel="stylesheet" href="./styles.css" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {"@type": "ListItem", "position": 1, "name": "StackIsolate", "item": "https://stackisolate.github.io/"},
+          {"@type": "ListItem", "position": 2, "name": "Multilogin X Playwright API Guide", "item": "https://stackisolate.github.io/multilogin-x-playwright-api.html"}
+        ]
+      },
+      {
+        "@type": "TechArticle",
+        "headline": "Multilogin X Local API v2 + Python Playwright Engineering Guide",
+        "author": {"@type": "Person", "name": "Vuong Le", "url": "https://www.linkedin.com/in/antidetect-promo-code/"},
+        "publisher": {"@type": "Organization", "name": "StackIsolate", "url": "https://stackisolate.github.io/"},
+        "proficiencyLevel": "Intermediate",
+        "dependencies": "Python 3.10+, Playwright, requests, Multilogin X Local Agent",
+        "datePublished": "2026-12-31",
+        "dateModified": "2026-12-31"
+      }
+    ]
+  }
+  </script>
 </head>
 <body>
   <header>
@@ -23,52 +47,101 @@
         <a href="./">Hub &amp; Tools</a>
         <a href="./multilogin-promo-code.html">Promo Guide</a>
         <a href="./multilogin-x-playwright-api.html" class="active">Playwright API</a>
+        <a href="./multilogin-vs-gologin-adspower-benchmark.html">Benchmarks</a>
+        <a href="./agency-4-layer-account-isolation-guide.html">4-Layer SOP</a>
         <a href="./multilogin-cloud-phone.html">Cloud Phone</a>
-        <a href="./affiliate-disclosure.html">Disclosure</a>
       </nav>
       <a href="https://github.com/stackisolate/multilogin-x-playwright-starter" target="_blank" rel="noopener" class="nav-cta">GitHub Repo →</a>
     </div>
   </header>
 
   <div class="disclosure-bar">
-    <strong>Affiliate Disclosure:</strong> Independent Multilogin affiliate partner. Setting up a new workspace? Use verified code <code>SAAS50</code> at checkout. <a href="./affiliate-disclosure.html">Details</a>.
+    <strong>Affiliate Disclosure:</strong> Independent Multilogin affiliate partner. Starting a new workspace? Use verified code <code>SAAS50</code> at checkout. <a href="./affiliate-disclosure.html">Full disclosure</a>.
   </div>
 
   <main class="container">
     <section class="hero">
-      <div class="eyebrow">Engineering Documentation · Local Launcher API v2</div>
-      <h1>Multilogin X + Python Playwright Automation Guide</h1>
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <a href="./">StackIsolate Hub</a> <span>/</span> <span>Multilogin X + Playwright API Engineering Guide</span>
+      </nav>
+      <div class="eyebrow">Developer Documentation · Local Launcher API v2 · CDP</div>
+      <h1>Multilogin X Local API v2 + Python Playwright: Production Automation Reference</h1>
       <p class="lead">
-        Connect Playwright or Selenium to isolated Multilogin X browser profiles via Chrome DevTools Protocol (CDP) for reliable QA checks, ad verification, and multi-store operations.
+        A complete technical handbook for orchestrating isolated Multilogin X browser profiles via Python and Playwright over Chrome DevTools Protocol (CDP) — covering authentication, lifecycle safety, RAM concurrency sizing, and common API failure recovery.
       </p>
-      <div class="hero-actions">
-        <a href="https://github.com/stackisolate/multilogin-x-playwright-starter" target="_blank" rel="noopener" class="btn-outline">Clone Starter Repo on GitHub →</a>
-        <a href="https://colab.research.google.com/github/stackisolate/multilogin-x-playwright-starter/blob/main/multilogin_x_api_diagnostics.ipynb" target="_blank" rel="noopener" class="btn-outline">Open Free Google Colab Diagnostics →</a>
-        <a href="./#api-generator" class="btn-outline">Interactive Code Generator →</a>
+      <div class="meta-strip">
+        <span>By <strong>Vuong Le</strong></span>
+        <span>Stack: <strong>Python 3.10+ · Playwright · Multilogin X API v2</strong></span>
+        <span>Reading time: <strong>10 min</strong></span>
+        <span>Starter Repo: <a href="https://github.com/stackisolate/multilogin-x-playwright-starter" target="_blank" rel="noopener" style="color:#34d399;text-decoration:underline;">MIT Open Source</a></span>
       </div>
     </section>
 
-    <section class="block">
-      <div class="sec-head">
-        <div class="sec-tag">Architecture</div>
-        <h2>How Local Launcher API v2 + CDP Works</h2>
-        <p>Instead of launching raw Playwright Chromium binaries (which lack persistent isolated workspace profiles), your script asks the Multilogin X local agent to spin up a configured profile and return its local debugging port.</p>
-      </div>
-      <div class="grid-3">
-        <div class="panel"><h3 style="margin-bottom:8px;">1. Authenticate</h3><p style="font-size:14px;color:var(--muted);">Pass your Multilogin X Bearer token in the <code>Authorization</code> header to <code>launcher.mlx.yt:45001/api/v2</code>.</p></div>
-        <div class="panel"><h3 style="margin-bottom:8px;">2. Start &amp; Attach CDP</h3><p style="font-size:14px;color:var(--muted);">Call <code>/start?automation_type=playwright</code>, parse <code>data.port</code>, and attach via <code>connect_over_cdp</code>.</p></div>
-        <div class="panel"><h3 style="margin-bottom:8px;">3. Graceful Stop</h3><p style="font-size:14px;color:var(--muted);">Always call <code>/profile/stop/p/{id}</code> inside a <code>finally:</code> block so cookies &amp; cloud state sync cleanly.</p></div>
-      </div>
-    </section>
+    <div class="article-layout">
+      <aside class="toc" aria-label="Table of Contents">
+        <div class="toc-title">API Handbook</div>
+        <a href="#architecture">1. CDP Architecture Overview</a>
+        <a href="#endpoints">2. Local Launcher Endpoints</a>
+        <a href="#production-code">3. Production Python Wrapper</a>
+        <a href="#concurrency">4. Host RAM &amp; Concurrency Math</a>
+        <a href="#playwright-vs-selenium">5. Playwright CDP vs Selenium</a>
+        <a href="#troubleshooting">6. Error &amp; Lock Troubleshooting</a>
+        <a href="#colab">7. Pre-Flight Proxy Check (Colab)</a>
+      </aside>
 
-    <section class="block">
-      <div class="sec-head">
-        <div class="sec-tag">Production Template</div>
-        <h2>Runnable Python + Playwright CDP Starter</h2>
-      </div>
-      <div class="code-wrap">
-        <button class="copy-code-btn" onclick="copyPre(this)">Copy Code</button>
-<pre id="py-code">import os
+      <article class="prose">
+        <h2 id="architecture">1. How Multilogin X Local API v2 Connects to Playwright</h2>
+        <p>Standard Playwright tests launch an ephemeral Chromium binary that wipes local state or shares a single local user-data directory. In agency QA, ad verification, and multi-store e-commerce operations, you need persistent, encrypted browser profiles paired with dedicated proxies and team cloud sync.</p>
+        <p>Multilogin X solves this by running a local Launcher Agent on port <code>45001</code>. Instead of calling <code>playwright.chromium.launch()</code>, your orchestration script sends an authenticated HTTP request to the local agent, which boots the target isolated profile and returns an ephemeral local CDP debugging port.</p>
+
+        <div class="diagram-box">
+          <svg viewBox="0 0 760 124" width="100%" style="max-width:740px;" role="img" aria-label="Python Playwright connecting to Multilogin X Local Launcher API v2 via CDP">
+            <rect x="8" y="20" width="165" height="84" rx="10" fill="#0f1626" stroke="#6366f1" stroke-width="1.5"/>
+            <text x="90" y="50" text-anchor="middle" fill="#a5b4fc" font-size="11.5" font-weight="700">ORCHESTRATOR</text>
+            <text x="90" y="70" text-anchor="middle" fill="#ffffff" font-size="13.5" font-weight="700">Python + Playwright</text>
+            <text x="90" y="88" text-anchor="middle" fill="#94a3b8" font-size="10.5">Bearer Token + Profile ID</text>
+
+            <line x1="176" y1="62" x2="210" y2="62" stroke="#10b981" stroke-width="2"/>
+            <rect x="212" y="20" width="192" height="84" rx="10" fill="#0f1626" stroke="#10b981" stroke-width="1.5"/>
+            <text x="308" y="50" text-anchor="middle" fill="#34d399" font-size="11.5" font-weight="700">LOCAL LAUNCHER (:45001)</text>
+            <text x="308" y="70" text-anchor="middle" fill="#ffffff" font-size="13.5" font-weight="700">Multilogin X Agent</text>
+            <text x="308" y="88" text-anchor="middle" fill="#94a3b8" font-size="10.5">Returns 127.0.0.1:{cdp_port}</text>
+
+            <line x1="407" y1="62" x2="440" y2="62" stroke="#f59e0b" stroke-width="2"/>
+            <rect x="442" y="20" width="150" height="84" rx="10" fill="#0f1626" stroke="#f59e0b" stroke-width="1.5"/>
+            <text x="517" y="50" text-anchor="middle" fill="#fbbf24" font-size="11.5" font-weight="700">ISOLATED ENGINE</text>
+            <text x="517" y="70" text-anchor="middle" fill="#ffffff" font-size="13.5" font-weight="700">Mimic Profile</text>
+            <text x="517" y="88" text-anchor="middle" fill="#94a3b8" font-size="10.5">Encrypted Cookies + IP</text>
+
+            <line x1="595" y1="62" x2="624" y2="62" stroke="#64748b" stroke-width="2"/>
+            <rect x="626" y="20" width="126" height="84" rx="10" fill="#0f1626" stroke="#94a3b8" stroke-width="1.2"/>
+            <text x="689" y="50" text-anchor="middle" fill="#cbd5e1" font-size="11" font-weight="700">SHUTDOWN</text>
+            <text x="689" y="70" text-anchor="middle" fill="#ffffff" font-size="13" font-weight="700">/profile/stop</text>
+            <text x="689" y="88" text-anchor="middle" fill="#94a3b8" font-size="10.5">Clean Cloud Sync</text>
+          </svg>
+        </div>
+
+        <h2 id="endpoints">2. Essential Local Launcher API v2 Endpoints</h2>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Operation</th><th>Method &amp; Endpoint</th><th>Key Query Parameters / Notes</th></tr></thead>
+            <tbody>
+              <tr><td><strong>Start Profile (Playwright)</strong></td><td><code>GET /api/v2/profile/f/{folder}/p/{profile}/start</code></td><td><code>?automation_type=playwright&amp;headless_mode=false</code> — returns JSON with <code>data.port</code>.</td></tr>
+              <tr><td><strong>Start Profile (Selenium)</strong></td><td><code>GET /api/v2/profile/f/{folder}/p/{profile}/start</code></td><td><code>?automation_type=selenium&amp;headless_mode=false</code> — attach ChromeOptions <code>debugger_address</code>.</td></tr>
+              <tr><td><strong>Stop Profile</strong></td><td><code>GET /api/v2/profile/stop/p/{profile}</code></td><td>Must execute in a <code>finally:</code> block so session state syncs back to cloud storage cleanly.</td></tr>
+              <tr><td><strong>Check Active Status</strong></td><td><code>GET /api/v1/profile/active</code></td><td>Inspect currently running local profiles to prevent orphan processes or lock collisions.</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h2 id="production-code">3. Production Python Wrapper (With Context Manager &amp; Graceful Stop)</h2>
+        <p>Quick tutorial scripts often leak running browser processes whenever a page selector times out, leaving profiles locked in the Multilogin X UI. Wrap profile start/stop inside a Python context manager with retry logic so every crash still triggers a clean stop and cloud sync:</p>
+
+        <div class="code-wrap">
+          <button class="copy-code-btn" onclick="copyPre('prod-py', this)">Copy Python</button>
+<pre id="prod-py">import os
+import time
+import contextlib
 import requests
 from playwright.sync_api import sync_playwright
 
@@ -77,57 +150,113 @@ TOKEN = os.getenv("MLX_TOKEN", "YOUR_BEARER_TOKEN")
 FOLDER_ID = os.getenv("MLX_FOLDER_ID", "YOUR_FOLDER_ID")
 PROFILE_ID = os.getenv("MLX_PROFILE_ID", "YOUR_PROFILE_ID")
 
-def start_profile() -> int:
-    url = f"{MLX_URL}/profile/f/{FOLDER_ID}/p/{PROFILE_ID}/start?automation_type=playwright&amp;headless_mode=false"
-    resp = requests.get(url, headers={"Authorization": f"Bearer {TOKEN}", "Accept": "application/json"}, timeout=30)
-    resp.raise_for_status()
-    return resp.json()["data"]["port"]
 
-def stop_profile() -> None:
-    requests.get(f"{MLX_URL}/profile/stop/p/{PROFILE_ID}", headers={"Authorization": f"Bearer {TOKEN}"}, timeout=15)
+def _headers(token: str) -> dict:
+    return {"Authorization": f"Bearer {token}", "Accept": "application/json"}
+
+
+@contextlib.contextmanager
+def mlx_profile_session(folder_id: str, profile_id: str, token: str, retries: int = 2):
+    """Safely start a Multilogin X profile, yield its CDP port, and guarantee clean stop."""
+    start_url = (
+        f"{MLX_URL}/profile/f/{folder_id}/p/{profile_id}/start"
+        "?automation_type=playwright&amp;headless_mode=false"
+    )
+    port = None
+    for attempt in range(1, retries + 2):
+        resp = requests.get(start_url, headers=_headers(token), timeout=45)
+        if resp.ok:
+            port = resp.json()["data"]["port"]
+            break
+        if attempt <= retries:
+            time.sleep(2 * attempt)
+        else:
+            resp.raise_for_status()
+
+    try:
+        yield port
+    finally:
+        # Always trigger graceful stop so cookies &amp; localStorage sync cleanly
+        try:
+            requests.get(f"{MLX_URL}/profile/stop/p/{profile_id}", headers=_headers(token), timeout=20)
+        except requests.RequestException as exc:
+            print(f"[WARN] Failed to stop profile {profile_id}: {exc}")
+
+
+def run_workspace_healthcheck() -> None:
+    with mlx_profile_session(FOLDER_ID, PROFILE_ID, TOKEN) as cdp_port:
+        with sync_playwright() as p:
+            browser = p.chromium.connect_over_cdp(f"http://127.0.0.1:{cdp_port}")
+            context = browser.contexts[0]
+            page = context.pages[0] if context.pages else context.new_page()
+            page.set_default_timeout(20000)
+
+            page.goto("https://httpbin.org/ip", wait_until="domcontentloaded")
+            print("Verified Workspace Egress IP:", page.inner_text("body").strip())
+            browser.close()
+
 
 if __name__ == "__main__":
-    port = start_profile()
-    try:
-        with sync_playwright() as p:
-            browser = p.chromium.connect_over_cdp(f"http://127.0.0.1:{port}")
-            page = browser.contexts[0].pages[0]
-            page.goto("https://httpbin.org/ip", wait_until="domcontentloaded")
-            print("Workspace Egress IP:", page.inner_text("body").strip())
-            browser.close()
-    finally:
-        stop_profile()</pre>
-      </div>
-    </section>
-
-    <section class="block">
-      <div class="sec-head">
-        <div class="sec-tag">Error Reference</div>
-        <h2>Common Multilogin X API Troubleshooting</h2>
-      </div>
-      <div class="panel table-wrap">
-        <table>
-          <thead><tr><th>Symptom / HTTP Code</th><th>Root Cause</th><th>Fix</th></tr></thead>
-          <tbody>
-            <tr><td><strong>Connection Refused (:45001)</strong></td><td>Multilogin X desktop agent is not running locally.</td><td>Launch the Multilogin X agent before running your script.</td></tr>
-            <tr><td><strong>HTTP 401 Unauthorized</strong></td><td>Expired or malformed Bearer JWT token.</td><td>Refresh your token via the Multilogin X signin endpoint and update <code>MLX_TOKEN</code>.</td></tr>
-            <tr><td><strong>Profile Lock / Already Running</strong></td><td>Previous run crashed before calling <code>/stop</code>.</td><td>Always wrap Playwright execution in <code>try ... finally: stop_profile()</code>.</td></tr>
-            <tr><td><strong>Slow Page Loads</strong></td><td>High-latency or overloaded proxy attached to profile.</td><td>Pre-check proxy latency &amp; ASN with our free <a href="https://colab.research.google.com/github/stackisolate/multilogin-x-playwright-starter/blob/main/multilogin_x_api_diagnostics.ipynb" target="_blank" rel="noopener" style="color:#34d399;text-decoration:underline;">Google Colab diagnostic notebook</a>.</td></tr>
-          </tbody>
-        </table>
-      </div>
-    </section>
-
-    <section class="block">
-      <div class="panel" style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:20px;">
-        <div>
-          <div class="sec-tag">Setting Up a New Multilogin X Workspace?</div>
-          <h3 style="font-size:21px;margin-bottom:6px;">Use Verified Promo Code <code>SAAS50</code> at Checkout</h3>
-          <p style="font-size:14.5px;color:var(--muted);">Check the live discount applied directly at checkout, then message Vuong Le on LinkedIn for complimentary API setup assistance.</p>
+    run_workspace_healthcheck()</pre>
         </div>
-        <a href="./multilogin-promo-code.html" class="btn-copy" style="text-decoration:none;">View Promo Guide →</a>
-      </div>
-    </section>
+
+        <p>Prefer Node.js, Selenium, or raw cURL? Switch languages instantly using our <a href="./#api-generator" class="inline">Interactive Local API v2 Code Generator</a>, or clone the full MIT repository at <a href="https://github.com/stackisolate/multilogin-x-playwright-starter" target="_blank" rel="noopener" class="inline">github.com/stackisolate/multilogin-x-playwright-starter</a>.</p>
+
+        <h2 id="concurrency">4. Host RAM &amp; Concurrency Sizing Guidelines</h2>
+        <p>Because each Multilogin X browser instance runs a full isolated browser process with extensions and GPU/canvas isolation, sizing host memory prevents out-of-memory (OOM) crashes during scheduled QA runs:</p>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Host Machine Spec</th><th>Safe Concurrent Active Profiles</th><th>Recommended Queue Strategy</th></tr></thead>
+            <tbody>
+              <tr><td><strong>16 GB RAM · 4–6 vCPU</strong></td><td>6–10 simultaneous profiles</td><td>Process 50–100 profiles in sequential batches of 8 with 3s launch stagger.</td></tr>
+              <tr><td><strong>32 GB RAM · 8 vCPU</strong></td><td>15–22 simultaneous profiles</td><td>Run a bounded Python <code>ThreadPoolExecutor(max_workers=15)</code>.</td></tr>
+              <tr><td><strong>64 GB RAM · 16 vCPU</strong></td><td>30–45 simultaneous profiles</td><td>Stagger startups by 1.5s to avoid CPU spikes during initial Mimic boot.</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h2 id="playwright-vs-selenium">5. Why Playwright CDP Outperforms Selenium on Multilogin X</h2>
+        <ul>
+          <li><strong>Zero WebDriver binary mismatch:</strong> Selenium requires matching <code>chromedriver</code> versions to every Chromium core update. Playwright attaches directly over <code>connect_over_cdp</code> without maintaining WebDriver binaries.</li>
+          <li><strong>Built-in auto-waiting &amp; network interception:</strong> Playwright handles slow residential proxies gracefully with deterministic DOM waiting rather than brittle <code>time.sleep()</code> calls.</li>
+          <li><strong>Clean multi-tab context handling:</strong> Calling <code>browser.contexts[0]</code> gives immediate access to the existing warm profile context without spawning a fresh incognito session.</li>
+        </ul>
+
+        <h2 id="troubleshooting">6. API Error &amp; Profile Lock Troubleshooting Table</h2>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Error / Symptom</th><th>Root Cause</th><th>Engineering Fix</th></tr></thead>
+            <tbody>
+              <tr><td><strong>ConnectionRefusedError (:45001)</strong></td><td>Multilogin X desktop agent is closed or still initializing.</td><td>Verify the agent service is running locally before launching scripts.</td></tr>
+              <tr><td><strong>HTTP 401 Unauthorized</strong></td><td>JWT Bearer token expired (tokens have a finite TTL).</td><td>Programmatically refresh your token via the signin endpoint on 401 responses.</td></tr>
+              <tr><td><strong>Profile Locked / Already Open</strong></td><td>Previous script aborted without calling <code>/profile/stop</code>, or a teammate has the profile open.</td><td>Wrap all runs in a context manager and coordinate team schedules via workspace folders.</td></tr>
+              <tr><td><strong>CDP Timeout on <code>connect_over_cdp</code></strong></td><td>Host CPU saturated by launching 10+ profiles at the exact same millisecond.</td><td>Add a 1.5–3 second stagger delay between profile start calls.</td></tr>
+              <tr><td><strong>Proxy Handshake Timeout</strong></td><td>Dead proxy credentials or high-latency residential node.</td><td>Pre-validate every proxy in Google Colab before binding it to a workspace.</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h2 id="colab">7. Pre-Flight Proxy Diagnostics in Google Colab (Free)</h2>
+        <p>Before blaming Playwright or Multilogin X for slow page loads, test your static ISP proxy latency, egress IP, timezone, and ASN directly in your browser using our free runnable notebook: <a href="https://colab.research.google.com/github/stackisolate/multilogin-x-playwright-starter/blob/main/multilogin_x_api_diagnostics.ipynb" target="_blank" rel="noopener" class="inline">Open Multilogin X Proxy Diagnostics in Google Colab →</a></p>
+
+        <div class="callout">
+          <strong>Setting up a new Multilogin X API workspace?</strong> Apply verified promo code <code>SAAS50</code> at checkout (confirm live rate before paying — see our <a href="./multilogin-promo-code.html" class="inline">Promo Verification Guide</a>). Need help debugging your starter script? Post in our <a href="https://github.com/stackisolate/multilogin-x-playwright-starter/discussions" target="_blank" rel="noopener" class="inline">GitHub Discussions</a> or message me on LinkedIn.
+        </div>
+
+        <div class="author-card">
+          <div class="author-avatar">VL</div>
+          <div class="author-body">
+            <h3>Written &amp; Maintained by Vuong Le</h3>
+            <p>Browser Automation &amp; Multi-Account Infrastructure Engineer. Building reliable Python/Playwright orchestration pipelines and isolated browser architectures.</p>
+            <div class="author-links">
+              <a href="https://github.com/stackisolate/multilogin-x-playwright-starter" target="_blank" rel="noopener">GitHub Starter Repo →</a>
+              <a href="https://www.linkedin.com/in/antidetect-promo-code/" target="_blank" rel="noopener">LinkedIn Profile →</a>
+              <a href="./multilogin-vs-gologin-adspower-benchmark.html">Read 2026 Benchmarks →</a>
+            </div>
+          </div>
+        </div>
+      </article>
+    </div>
   </main>
 
   <footer>
@@ -135,23 +264,24 @@ if __name__ == "__main__":
       <div class="footer-grid">
         <div><strong>StackIsolate</strong> · Maintained by Vuong Le</div>
         <div class="footer-links">
-          <a href="./">Home</a>
+          <a href="./">Hub &amp; Tools</a>
           <a href="./multilogin-promo-code.html">Promo Guide</a>
+          <a href="./multilogin-vs-gologin-adspower-benchmark.html">Benchmarks</a>
+          <a href="./agency-4-layer-account-isolation-guide.html">4-Layer SOP</a>
           <a href="./multilogin-cloud-phone.html">Cloud Phone</a>
           <a href="./affiliate-disclosure.html">Affiliate Disclosure</a>
-          <a href="https://www.linkedin.com/in/antidetect-promo-code/" target="_blank" rel="noopener">LinkedIn</a>
         </div>
       </div>
       <div class="disclosure-box">
-        <strong>Independent Affiliate Disclosure:</strong> StackIsolate is an independent affiliate partner of Multilogin, not an official representative. We may earn a commission at no extra cost to you if you purchase using <code>SAAS50</code> or <code>MIN50</code>.
+        <strong>Independent Affiliate Disclosure:</strong> StackIsolate is an independent affiliate partner of Multilogin, not an official representative. We may earn a commission at no extra cost to you if you sign up using <code>SAAS50</code> or <code>MIN50</code>.
       </div>
     </div>
   </footer>
   <script>
-    function copyPre(btn) {
-      navigator.clipboard.writeText(document.getElementById('py-code').textContent).then(() => {
+    function copyPre(id, btn) {
+      navigator.clipboard.writeText(document.getElementById(id).textContent).then(() => {
         btn.textContent = 'Copied ✓';
-        setTimeout(() => btn.textContent = 'Copy Code', 1600);
+        setTimeout(() => btn.textContent = 'Copy Python', 1600);
       });
     }
   </script>

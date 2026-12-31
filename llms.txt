@@ -1,0 +1,23 @@
+# StackIsolate — Browser Automation, Multi-Account Infrastructure & Multilogin Guides
+
+> Maintained by Vuong Le (Browser Automation & Multi-Account Infrastructure Engineer).
+> Independent affiliate partner of Multilogin — not an official representative, partner, or reseller.
+
+## Core Interactive Hub & Pillar Guides
+- [StackIsolate Engineering Hub & Interactive Tools](https://stackisolate.github.io/): Workspace & proxy sizing estimator, Multilogin X Local API v2 boilerplate generator (Python Playwright, Selenium, Node.js, cURL), 4-layer isolation audit score, and verified checkout codes (`SAAS50` for Multilogin X, `MIN50` for Cloud Phone).
+- [Multilogin Promo Code Guide (SAAS50 & MIN50)](https://stackisolate.github.io/multilogin-promo-code.html): Deep checkout verification guide, eligibility diagnostics, new-customer vs renewal rules, and honest plan sizing advice (no hardcoded fixed discount percentages; always confirm live checkout totals).
+- [Multilogin X Local API v2 + Python Playwright Tutorial](https://stackisolate.github.io/multilogin-x-playwright-api.html): Complete CDP architecture diagram, Local Launcher API v2 endpoint reference, production Python wrapper with lock recovery and retry logic, RAM concurrency sizing, and error troubleshooting.
+- [Multilogin Cloud Phone Architecture & MIN50 Guide](https://stackisolate.github.io/multilogin-cloud-phone.html): Mobile workspace isolation vs physical Android devices and emulators, TCO comparison, dedicated mobile/ISP proxy pairing, and verified checkout code `MIN50`.
+- [Multilogin X vs GoLogin vs AdsPower vs Dolphin Anty Benchmark](https://stackisolate.github.io/multilogin-vs-gologin-adspower-benchmark.html): Balanced engineering comparison evaluating browser engine cores, API ergonomics, team RBAC, cloud sync reliability, and transparent guidance on when you do NOT need Multilogin.
+- [The 4-Layer Account Isolation SOP for Agencies](https://stackisolate.github.io/agency-4-layer-account-isolation-guide.html): Full agency operating manual covering workspace ownership governance, isolated browser environments, 1-to-1 static ISP proxy hygiene, automated Playwright health checks, contractor offboarding, and downloadable 6-slide PDF Playbook.
+- [Affiliate Disclosure & Editorial Independence](https://stackisolate.github.io/affiliate-disclosure.html): Full FTC/EU disclosure and brand-independence policy.
+
+## Open-Source Code & Runnable Google Colab Notebooks
+- [GitHub Playwright Starter Repository](https://github.com/stackisolate/multilogin-x-playwright-starter): MIT-licensed Python Playwright CDP starter, GitHub Discussions Q&A, and v1.0.0 PDF Playbook release.
+- [Google Colab — Proxy Latency & API Diagnostics](https://colab.research.google.com/github/stackisolate/multilogin-x-playwright-starter/blob/main/multilogin_x_api_diagnostics.ipynb)
+- [Google Colab — Workspace Sizing & Proxy Budget Planner](https://colab.research.google.com/github/stackisolate/multilogin-x-playwright-starter/blob/main/multilogin_workspace_cost_planner.ipynb)
+
+## Verified Author Entity Profiles
+- LinkedIn Profile (15,640+ followers): https://www.linkedin.com/in/antidetect-promo-code/
+- LinkedIn Newsletter (Antidetect Deals & Codes): https://www.linkedin.com/newsletters/antidetect-deals-codes-7488582864951943169/
+- GitHub Profile: https://github.com/stackisolate

@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The 4-Layer Account Isolation SOP for Agencies &amp; E-Commerce Teams | StackIsolate</title>
+  <meta name="description" content="Complete agency operating manual for managing 50+ client accounts safely: workspace governance, Multilogin X browser isolation, 1-to-1 static ISP proxy hygiene, and Playwright health checks." />
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+  <link rel="canonical" href="https://stackisolate.github.io/agency-4-layer-account-isolation-guide.html" />
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="https://stackisolate.github.io/agency-4-layer-account-isolation-guide.html" />
+  <meta property="og:title" content="The 4-Layer Account Isolation SOP for Agencies &amp; E-Commerce Teams" />
+  <meta property="og:description" content="Standardize onboarding, contractor offboarding, browser isolation, proxy hygiene, and automated QA health checks without session resets." />
+  <meta property="og:image" content="https://stackisolate.github.io/og-image.png" />
+  <link rel="stylesheet" href="./styles.css" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {"@type": "ListItem", "position": 1, "name": "StackIsolate", "item": "https://stackisolate.github.io/"},
+          {"@type": "ListItem", "position": 2, "name": "4-Layer Account Isolation SOP", "item": "https://stackisolate.github.io/agency-4-layer-account-isolation-guide.html"}
+        ]
+      },
+      {
+        "@type": "Article",
+        "headline": "The 4-Layer Account Isolation SOP for Agencies and E-Commerce Teams",
+        "author": {"@type": "Person", "name": "Vuong Le", "url": "https://www.linkedin.com/in/antidetect-promo-code/"},
+        "publisher": {"@type": "Organization", "name": "StackIsolate", "url": "https://stackisolate.github.io/"},
+        "datePublished": "2026-12-31",
+        "dateModified": "2026-12-31"
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <a href="./" class="logo"><span class="logo-mark">SI</span><span>StackIsolate</span></a>
+      <nav class="nav-links">
+        <a href="./">Hub &amp; Tools</a>
+        <a href="./multilogin-promo-code.html">Promo Guide</a>
+        <a href="./multilogin-x-playwright-api.html">Playwright API</a>
+        <a href="./multilogin-vs-gologin-adspower-benchmark.html">Benchmarks</a>
+        <a href="./agency-4-layer-account-isolation-guide.html" class="active">4-Layer SOP</a>
+        <a href="./multilogin-cloud-phone.html">Cloud Phone</a>
+      </nav>
+      <a href="./multilogin-x-4-layer-account-isolation-playbook.pdf" target="_blank" class="nav-cta">Download PDF →</a>
+    </div>
+  </header>
+
+  <div class="disclosure-bar">
+    <strong>Affiliate Disclosure:</strong> StackIsolate is an independent affiliate partner of Multilogin (<a href="./affiliate-disclosure.html">read full disclosure</a>).
+  </div>
+
+  <main class="container">
+    <section class="hero">
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <a href="./">StackIsolate Hub</a> <span>/</span> <span>The 4-Layer Account Isolation SOP</span>
+      </nav>
+      <div class="eyebrow">Operations Playbook · Agencies &amp; Multi-Store Teams</div>
+      <h1>The 4-Layer Account Isolation SOP: Scaling 50+ Client Workspaces Without Session Resets</h1>
+      <p class="lead">
+        When digital agencies and multi-store e-commerce teams lose access to active client workspaces, the root cause is almost always operational sloppiness — shared passwords, mixed cookies, rotating datacenter proxies, and undocumented handoffs. This SOP formalizes the four isolation layers required to run clean operations at scale.
+      </p>
+      <div class="meta-strip">
+        <span>By <strong>Vuong Le</strong></span>
+        <span>Companion PDF: <a href="./multilogin-x-4-layer-account-isolation-playbook.pdf" target="_blank" style="color:#34d399;text-decoration:underline;">6-Slide Playbook (Free)</a></span>
+        <span>Interactive Audit: <a href="./#checklist" style="color:#34d399;text-decoration:underline;">Score Your Team →</a></span>
+        <span>Reading time: <strong>9 min</strong></span>
+      </div>
+    </section>
+
+    <div class="article-layout">
+      <aside class="toc" aria-label="Table of Contents">
+        <div class="toc-title">SOP Chapters</div>
+        <a href="#layer-1">Layer 1: Ownership &amp; Handoffs</a>
+        <a href="#layer-2">Layer 2: Browser &amp; Mobile Isolation</a>
+        <a href="#layer-3">Layer 3: Network &amp; Proxy Hygiene</a>
+        <a href="#layer-4">Layer 4: API &amp; QA Automation</a>
+        <a href="#offboarding">Contractor Offboarding SOP</a>
+        <a href="#incident">Incident Recovery Runbook</a>
+      </aside>
+
+      <article class="prose">
+        <h2 id="layer-1">Layer 1: Workspace Ownership, Permissions &amp; Recovery Governance</h2>
+        <p>Before installing any software, answer four audit questions for every client ad account, marketplace seller portal, or SaaS workspace your team touches:</p>
+        <ol>
+          <li><strong>Who legally owns the asset?</strong> Document the primary business owner and billing entity in an internal registry (separate from daily operator tools).</li>
+          <li><strong>Who holds daily operator access?</strong> Grant least-privilege role-based access via Multilogin X shared folders rather than distributing raw master credentials in Slack or spreadsheets.</li>
+          <li><strong>Where do recovery credentials live?</strong> Store backup emails, SMS numbers, and 2FA TOTP recovery seeds inside an enterprise password vault that daily contractors cannot export.</li>
+          <li><strong>Who audits handoffs?</strong> Every onboarding or role rotation must pass a 5-minute handoff check verifying active session health and updated permissions.</li>
+        </ol>
+
+        <h2 id="layer-2">Layer 2: Dedicated Browser &amp; Cloud Mobile Isolation</h2>
+        <p>Standard Chrome user profiles share local filesystem paths, OS font tables, WebGL hardware signatures, and extension telemetry. When one operator logs into 15 client workspaces inside standard browser tabs, cross-session state leaks inevitably trigger security checkpoints.</p>
+        <ul>
+          <li><strong>Strict 1-to-1 Workspace Rule:</strong> Assign one dedicated Multilogin X profile per client organization or e-commerce storefront. Never reuse an archived client's profile for a new brand.</li>
+          <li><strong>Cloud-Synced Warm Sessions:</strong> Enable encrypted cloud sync so an analyst in New York and a QA engineer in Manila open the exact same warm session state without forcing repeated 2FA verification loops.</li>
+          <li><strong>Mobile-First Separation:</strong> For apps that require native Android environments, isolate each client inside a dedicated <a href="./multilogin-cloud-phone.html" class="inline">Multilogin Cloud Phone</a> workspace rather than sharing physical office smartphones.</li>
+        </ul>
+
+        <h2 id="layer-3">Layer 3: 1-to-1 Static ISP Proxy &amp; Geo Consistency</h2>
+        <p>Even the cleanest isolated browser profile will trigger verification challenges if its network layer jumps between unstable datacenter subnets or swaps countries mid-session.</p>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Proxy Hygiene Rule</th><th>Recommended Standard</th><th>Common Failure Mode to Avoid</th></tr></thead>
+            <tbody>
+              <tr><td><strong>IP Type</strong></td><td>Dedicated Static ISP or Clean Residential</td><td>Cheap shared datacenter pools flagged on high-risk ASNs</td></tr>
+              <tr><td><strong>Mapping Ratio</strong></td><td>1 Static IP = 1 Workspace Profile</td><td>Routing 10 distinct client stores through 1 shared proxy</td></tr>
+              <tr><td><strong>Timezone &amp; Locale</strong></td><td>Auto-matched to attached proxy region</td><td>US proxy paired with Asia/Ho_Chi_Minh system clock</td></tr>
+              <tr><td><strong>Pre-Flight Check</strong></td><td>Test latency &amp; ASN before first login</td><td>Discovering a dead or blacklisted IP mid-campaign</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>Use our free <a href="https://colab.research.google.com/github/stackisolate/multilogin-x-playwright-starter/blob/main/multilogin_x_api_diagnostics.ipynb" target="_blank" rel="noopener" class="inline">Google Colab Proxy Latency &amp; ASN Diagnostic Notebook</a> to validate every new IP before assigning it to a client profile.</p>
+
+        <h2 id="layer-4">Layer 4: Automated Daily QA Checks via Multilogin X API</h2>
+        <p>Opening 50 client workspaces manually every morning to verify billing status, proxy uptime, or storefront health wastes hours of human operator time. Instead, schedule a lightweight <a href="./multilogin-x-playwright-api.html" class="inline">Python + Playwright Local API v2</a> health check that boots each profile sequentially, verifies egress IP and active login state, logs results to a dashboard, and executes a clean <code>/profile/stop</code>.</p>
+
+        <h2 id="offboarding">Contractor Offboarding SOP (1-Click Revocation)</h2>
+        <p>When a media buyer, virtual assistant, or QA contractor leaves your team:</p>
+        <ol>
+          <li>Revoke their Multilogin X workspace folder permissions immediately (sessions remain intact and warm for the next assigned operator).</li>
+          <li>Rotate shared vault tokens and revoke any personal Multilogin API Bearer tokens issued to that operator.</li>
+          <li>Keep the static ISP proxy unchanged unless the contractor had raw proxy credentials — if they did, rotate proxy authentication password while retaining the same IP block.</li>
+        </ol>
+
+        <h2 id="incident">Incident Recovery Runbook</h2>
+        <p>If an account triggers an unexpected verification checkpoint, instruct operators to <strong>stop clicking immediately</strong> and follow three steps: (1) capture the current egress IP and proxy ASN, (2) verify whether any teammate simultaneously opened the same profile, and (3) resolve verification strictly through the designated Layer 1 owner using the documented recovery vault.</p>
+
+        <div class="callout">
+          <strong>Put This SOP Into Action Today:</strong><br/>
+          1. Score your current team setup with our <a href="./#checklist" class="inline">Interactive 4-Layer Readiness Audit</a>.<br/>
+          2. Download the <a href="./multilogin-x-4-layer-account-isolation-playbook.pdf" target="_blank" class="inline">6-Slide Isolation Playbook PDF</a> for team onboarding.<br/>
+          3. Launching a new Multilogin workspace? Verify live checkout savings with <code>SAAS50</code> (Multilogin X) or <code>MIN50</code> (Cloud Phone) — see our <a href="./multilogin-promo-code.html" class="inline">Checkout Verification Guide</a>.
+        </div>
+
+        <div class="author-card">
+          <div class="author-avatar">VL</div>
+          <div class="author-body">
+            <h3>Written &amp; Maintained by Vuong Le</h3>
+            <p>Browser Automation &amp; Multi-Account Infrastructure Engineer. Publisher of the <em>Secure Account Management</em> LinkedIn Newsletter (3,780+ agency &amp; ops subscribers).</p>
+            <div class="author-links">
+              <a href="https://www.linkedin.com/in/antidetect-promo-code/" target="_blank" rel="noopener">LinkedIn Profile →</a>
+              <a href="./multilogin-x-playwright-api.html">Playwright API Docs →</a>
+              <a href="https://github.com/stackisolate" target="_blank" rel="noopener">GitHub (@stackisolate) →</a>
+            </div>
+          </div>
+        </div>
+      </article>
+    </div>
+  </main>
+
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div><strong>StackIsolate</strong> · Maintained by Vuong Le</div>
+        <div class="footer-links">
+          <a href="./">Hub &amp; Tools</a>
+          <a href="./multilogin-promo-code.html">Promo Guide</a>
+          <a href="./multilogin-x-playwright-api.html">Playwright API</a>
+          <a href="./multilogin-vs-gologin-adspower-benchmark.html">Benchmarks</a>
+          <a href="./multilogin-cloud-phone.html">Cloud Phone</a>
+          <a href="./affiliate-disclosure.html">Affiliate Disclosure</a>
+        </div>
+      </div>
+      <div class="disclosure-box">
+        <strong>Independent Affiliate Disclosure:</strong> StackIsolate is an independent affiliate partner of Multilogin, not an official representative. We may earn a commission at no extra cost to you if you purchase using <code>SAAS50</code> or <code>MIN50</code>.
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
