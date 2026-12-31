@@ -1,0 +1,836 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>StackIsolate — Multilogin Promo Code (SAAS50 &amp; MIN50), Cost Estimator &amp; Playwright API Hub</title>
+  <meta name="description" content="Independent engineering hub by Vuong Le: verified Multilogin promo codes (SAAS50 for Multilogin X, MIN50 for Cloud Phone), interactive workspace cost estimator, 4-layer account isolation checklist, and Playwright + Multilogin X API starter templates." />
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
+  <link rel="canonical" href="https://stackisolate.github.io/" />
+
+  <!-- Open Graph / LinkedIn / Social -->
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://stackisolate.github.io/" />
+  <meta property="og:title" content="StackIsolate — Multilogin Promo Codes (SAAS50 / MIN50) &amp; Browser Automation Hub" />
+  <meta property="og:description" content="Verified Multilogin X (SAAS50) and Cloud Phone (MIN50) promo codes, interactive workspace cost estimator, 4-layer isolation audit, and Python/Playwright API generator." />
+  <meta property="og:image" content="https://stackisolate.github.io/og-image.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="StackIsolate — Multilogin Promo Codes (SAAS50 / MIN50) &amp; Playwright API Hub" />
+  <meta name="twitter:description" content="Interactive Multilogin workspace estimator, Playwright CDP code generator, and verified checkout codes SAAS50 &amp; MIN50." />
+  <meta name="twitter:image" content="https://stackisolate.github.io/og-image.png" />
+
+  <!-- Structured Data: Entity Interlock Graph (Person + WebSite + SoftwareApplication + HowTo + FAQPage) -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Person",
+        "@id": "https://stackisolate.github.io/#author",
+        "name": "Vuong Le",
+        "jobTitle": "Browser Automation & Multi-Account Infrastructure Engineer",
+        "url": "https://stackisolate.github.io/",
+        "sameAs": [
+          "https://www.linkedin.com/in/antidetect-promo-code/",
+          "https://www.linkedin.com/company/saasverdict/",
+          "https://github.com/stackisolate"
+        ],
+        "knowsAbout": [
+          "Multilogin X API",
+          "Browser Automation",
+          "Playwright",
+          "Python",
+          "Multi-Account Management",
+          "Browser Fingerprinting",
+          "Quality Assurance Automation"
+        ]
+      },
+      {
+        "@type": "WebSite",
+        "@id": "https://stackisolate.github.io/#website",
+        "url": "https://stackisolate.github.io/",
+        "name": "StackIsolate",
+        "description": "Independent browser automation engineering hub, Multilogin X API templates, and verified Multilogin promo code guide (SAAS50 & MIN50).",
+        "publisher": { "@id": "https://stackisolate.github.io/#author" }
+      },
+      {
+        "@type": "HowTo",
+        "name": "How to Apply a Verified Multilogin Promo Code (SAAS50 or MIN50) at Checkout",
+        "description": "Step-by-step instructions to apply verified Multilogin discount codes and confirm the live promotional rate before payment.",
+        "step": [
+          {
+            "@type": "HowToStep",
+            "name": "Select your Multilogin plan",
+            "text": "Choose a new Multilogin X subscription plan (or Multilogin Cloud Phone plan) that matches your profile and team seat requirements."
+          },
+          {
+            "@type": "HowToStep",
+            "name": "Enter the verified promo code at checkout",
+            "text": "Enter SAAS50 for Multilogin X plans or MIN50 for Multilogin Cloud Phone in the promo code box on the checkout page."
+          },
+          {
+            "@type": "HowToStep",
+            "name": "Verify the live checkout discount",
+            "text": "Confirm the live promotional discount is reflected in your order total before submitting payment, as promotional rates vary by active campaign."
+          }
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "What is the verified Multilogin promo code for Multilogin X and Cloud Phone?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Use code SAAS50 for new Multilogin X workspaces and code MIN50 for Multilogin Cloud Phone plans. Enter the code at checkout to see the live promotional discount applied to your order."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Why is a fixed discount percentage not listed on this page?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Multilogin updates promotional rates periodically across standard and seasonal campaigns. To ensure complete accuracy and transparency, always check the live discount applied directly on the Multilogin checkout screen."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How do I connect Python Playwright to Multilogin X?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Start the Multilogin X local launcher agent, request a profile start via the Local Launcher API v2 endpoint with automation_type=playwright to receive a CDP port, then attach with playwright.chromium.connect_over_cdp()."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Is StackIsolate an official Multilogin website?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. StackIsolate (by Vuong Le) is an independent technical resource and independent affiliate partner of Multilogin, not an official representative or reseller."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+
+  <style>
+    :root {
+      --bg: #070b14;
+      --surface: #0f1626;
+      --surface-2: #151e32;
+      --border: rgba(255, 255, 255, 0.09);
+      --border-strong: rgba(255, 255, 255, 0.16);
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --emerald: #10b981;
+      --emerald-soft: rgba(16, 185, 129, 0.14);
+      --amber: #f59e0b;
+      --amber-soft: rgba(245, 158, 11, 0.14);
+      --indigo: #6366f1;
+      --indigo-soft: rgba(99, 102, 241, 0.15);
+      --radius: 14px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      background-image:
+        radial-gradient(circle at 15% 0%, rgba(16, 185, 129, 0.11), transparent 40%),
+        radial-gradient(circle at 85% 10%, rgba(99, 102, 241, 0.11), transparent 40%);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a { color: inherit; text-decoration: none; }
+    .container { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
+
+    /* Top Nav */
+    header {
+      position: sticky; top: 0; z-index: 40;
+      backdrop-filter: blur(12px);
+      background: rgba(7, 11, 20, 0.82);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav {
+      display: flex; align-items: center; justify-content: space-between;
+      height: 68px; gap: 16px;
+    }
+    .logo {
+      display: flex; align-items: center; gap: 10px;
+      font-weight: 800; font-size: 18px; letter-spacing: -0.3px;
+    }
+    .logo-mark {
+      width: 28px; height: 28px; border-radius: 8px;
+      background: linear-gradient(135deg, var(--emerald), var(--indigo));
+      display: grid; place-items: center; font-size: 14px; font-weight: 900; color: #050810;
+    }
+    .nav-links { display: flex; gap: 22px; font-size: 14px; color: var(--muted); font-weight: 500; }
+    .nav-links a:hover { color: var(--text); }
+    .nav-cta {
+      background: var(--emerald); color: #05100c;
+      font-size: 13px; font-weight: 700; padding: 9px 16px; border-radius: 8px;
+      transition: opacity .15s;
+    }
+    .nav-cta:hover { opacity: 0.9; }
+
+    /* Disclosure Ribbon */
+    .disclosure-bar {
+      background: rgba(255,255,255,0.03);
+      border-bottom: 1px solid var(--border);
+      font-size: 12.5px; color: var(--muted); text-align: center; padding: 9px 16px;
+    }
+    .disclosure-bar strong { color: #e2e8f0; }
+
+    /* Hero */
+    .hero { padding: 72px 0 56px; }
+    .eyebrow {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 6px 14px; border-radius: 999px;
+      background: var(--emerald-soft); border: 1px solid rgba(16,185,129,0.3);
+      color: #34d399; font-size: 12.5px; font-weight: 700; letter-spacing: 0.6px; text-transform: uppercase;
+      margin-bottom: 22px;
+    }
+    .hero h1 {
+      font-size: clamp(32px, 5vw, 52px); font-weight: 800; line-height: 1.1;
+      letter-spacing: -1.2px; max-width: 820px; margin-bottom: 18px;
+    }
+    .hero p.lead {
+      font-size: 18px; color: var(--muted); max-width: 720px; margin-bottom: 36px;
+    }
+
+    /* Promo Cards Grid */
+    .promo-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 20px; margin-bottom: 28px;
+    }
+    .promo-card {
+      background: var(--surface); border: 1px solid var(--border-strong);
+      border-top: 3px solid var(--emerald);
+      border-radius: var(--radius); padding: 26px;
+      display: flex; flex-direction: column; justify-content: space-between; gap: 18px;
+    }
+    .promo-card.amber { border-top-color: var(--amber); }
+    .promo-meta { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+    .pill {
+      font-size: 12px; font-weight: 700; padding: 4px 10px; border-radius: 999px;
+      background: var(--emerald-soft); color: #34d399;
+    }
+    .promo-card.amber .pill { background: var(--amber-soft); color: #fbbf24; }
+    .promo-title { font-size: 19px; font-weight: 700; margin-top: 8px; }
+    .promo-desc { font-size: 14px; color: var(--muted); margin-top: 6px; }
+    .code-row {
+      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+      background: #060a12; border: 1px dashed rgba(255,255,255,0.22);
+      border-radius: 10px; padding: 12px 16px;
+    }
+    .code-val {
+      font-family: 'Cascadia Code', Consolas, monospace;
+      font-size: 26px; font-weight: 800; letter-spacing: 2px; color: #34d399;
+    }
+    .promo-card.amber .code-val { color: #fbbf24; }
+    .btn-copy {
+      background: var(--emerald); color: #04110c; border: none; cursor: pointer;
+      font-weight: 700; font-size: 13.5px; padding: 10px 16px; border-radius: 8px;
+      transition: transform .1s, opacity .15s;
+    }
+    .promo-card.amber .btn-copy { background: var(--amber); color: #1a1002; }
+    .btn-copy:hover { opacity: 0.92; }
+    .btn-copy:active { transform: scale(0.98); }
+
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 14px; align-items: center; }
+    .btn-outline {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 11px 18px; border-radius: 9px; font-size: 14px; font-weight: 600;
+      border: 1px solid var(--border-strong); background: rgba(255,255,255,0.03);
+      color: var(--text); transition: background .15s, border-color .15s;
+    }
+    .btn-outline:hover { background: rgba(255,255,255,0.07); border-color: rgba(255,255,255,0.3); }
+
+    /* Sections */
+    section.block { padding: 56px 0; border-top: 1px solid var(--border); }
+    .sec-head { margin-bottom: 28px; }
+    .sec-tag {
+      font-size: 12px; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase;
+      color: var(--emerald); margin-bottom: 8px;
+    }
+    .sec-head h2 { font-size: 28px; font-weight: 800; letter-spacing: -0.6px; margin-bottom: 8px; }
+    .sec-head p { color: var(--muted); font-size: 15.5px; max-width: 720px; }
+
+    /* Panels & Grids */
+    .panel {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 28px;
+    }
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(310px, 1fr)); gap: 24px; }
+
+    /* Calculator */
+    .control { margin-bottom: 22px; }
+    .control-label {
+      display: flex; justify-content: space-between; font-size: 14px; font-weight: 600; margin-bottom: 8px;
+    }
+    .control-label span.val { color: #34d399; font-family: monospace; font-size: 15px; }
+    input[type="range"] {
+      width: 100%; accent-color: var(--emerald); cursor: pointer;
+    }
+    .toggle-row { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 8px; }
+    .chip {
+      padding: 8px 14px; border-radius: 8px; font-size: 13px; font-weight: 600;
+      border: 1px solid var(--border-strong); background: var(--surface-2); color: var(--muted);
+      cursor: pointer; transition: all .15s;
+    }
+    .chip.active {
+      background: var(--emerald-soft); border-color: var(--emerald); color: #34d399;
+    }
+    .result-box {
+      background: #080d18; border: 1px solid var(--border-strong); border-radius: 12px;
+      padding: 24px; display: flex; flex-direction: column; justify-content: space-between; gap: 16px;
+    }
+    .metric-row { display: flex; justify-content: space-between; padding: 10px 0; border-bottom: 1px solid var(--border); font-size: 14.5px; }
+    .metric-row:last-of-type { border-bottom: none; }
+    .metric-row strong { color: #fff; }
+    .rec-tier {
+      font-size: 22px; font-weight: 800; color: #34d399; margin-top: 4px;
+    }
+
+    /* Code Generator */
+    .tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
+    .tab-btn {
+      padding: 8px 14px; border-radius: 8px; border: 1px solid var(--border);
+      background: var(--surface-2); color: var(--muted); font-size: 13px; font-weight: 600; cursor: pointer;
+    }
+    .tab-btn.active { background: var(--indigo-soft); border-color: var(--indigo); color: #c7d2fe; }
+    .code-wrap {
+      position: relative; background: #04070e; border: 1px solid var(--border-strong);
+      border-radius: 12px; padding: 20px; overflow-x: auto;
+    }
+    pre {
+      font-family: 'Cascadia Code', Consolas, monospace; font-size: 13.5px; line-height: 1.65; color: #e2e8f0;
+    }
+    .copy-code-btn {
+      position: absolute; top: 12px; right: 12px;
+      background: rgba(255,255,255,0.08); color: #fff; border: 1px solid var(--border-strong);
+      border-radius: 7px; padding: 6px 12px; font-size: 12.5px; font-weight: 600; cursor: pointer;
+    }
+    .copy-code-btn:hover { background: rgba(255,255,255,0.16); }
+
+    /* Interactive Checklist */
+    .progress-bar-bg {
+      height: 10px; background: var(--surface-2); border-radius: 999px; overflow: hidden; margin: 12px 0 22px;
+    }
+    .progress-bar-fill {
+      height: 100%; width: 0%; background: linear-gradient(90deg, var(--emerald), var(--indigo));
+      transition: width .25s ease;
+    }
+    .check-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 12px; }
+    .check-item {
+      display: flex; gap: 12px; align-items: flex-start;
+      background: var(--surface-2); border: 1px solid var(--border);
+      padding: 14px 16px; border-radius: 10px; cursor: pointer;
+      transition: border-color .15s;
+    }
+    .check-item:hover { border-color: var(--border-strong); }
+    .check-item input { margin-top: 4px; width: 17px; height: 17px; accent-color: var(--emerald); cursor: pointer; }
+    .check-item strong { display: block; font-size: 14.5px; margin-bottom: 2px; }
+    .check-item span { font-size: 13px; color: var(--muted); }
+
+    /* Steps & FAQ */
+    .steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 18px; }
+    .step-card {
+      background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 22px;
+    }
+    .step-num {
+      width: 32px; height: 32px; border-radius: 8px; background: var(--emerald-soft);
+      color: #34d399; font-weight: 800; display: grid; place-items: center; margin-bottom: 12px;
+    }
+    .step-card h3 { font-size: 17px; margin-bottom: 6px; }
+    .step-card p { font-size: 14px; color: var(--muted); }
+
+    details.faq {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 10px;
+      padding: 16px 20px; margin-bottom: 12px;
+    }
+    details.faq summary {
+      font-weight: 700; font-size: 15.5px; cursor: pointer; list-style: none;
+      display: flex; justify-content: space-between; align-items: center;
+    }
+    details.faq summary::after { content: "+"; color: var(--emerald); font-size: 20px; }
+    details.faq[open] summary::after { content: "−"; }
+    details.faq p { margin-top: 12px; font-size: 14.5px; color: var(--muted); }
+
+    /* Footer */
+    footer {
+      border-top: 1px solid var(--border); padding: 48px 0 60px; margin-top: 32px;
+      color: var(--muted); font-size: 13.5px;
+    }
+    .footer-grid { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 28px; margin-bottom: 28px; }
+    .footer-links { display: flex; flex-wrap: wrap; gap: 18px; }
+    .footer-links a { color: #cbd5e1; font-weight: 500; }
+    .footer-links a:hover { color: #34d399; }
+    .disclosure-box {
+      background: rgba(255,255,255,0.03); border: 1px solid var(--border);
+      border-radius: 10px; padding: 16px 18px; font-size: 13px; line-height: 1.55;
+    }
+
+    @media (max-width: 720px) {
+      .nav-links { display: none; }
+      .hero { padding: 48px 0 36px; }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="container nav">
+      <a href="#" class="logo">
+        <span class="logo-mark">SI</span>
+        <span>StackIsolate</span>
+      </a>
+      <nav class="nav-links">
+        <a href="#promo-codes">Promo Codes</a>
+        <a href="#estimator">Cost Estimator</a>
+        <a href="#api-generator">API Generator</a>
+        <a href="#checklist">4-Layer Audit</a>
+        <a href="#faq">FAQ</a>
+      </nav>
+      <a href="https://www.linkedin.com/in/antidetect-promo-code/" target="_blank" rel="noopener" class="nav-cta">LinkedIn Profile →</a>
+    </div>
+  </header>
+
+  <div class="disclosure-bar">
+    <strong>Affiliate Disclosure:</strong> StackIsolate (by Vuong Le) is an independent affiliate partner of Multilogin, not an official representative or reseller. Live promotional rates are displayed directly at checkout.
+  </div>
+
+  <main class="container">
+    <!-- HERO -->
+    <section class="hero" id="promo-codes">
+      <div class="eyebrow">Browser Automation &amp; Multi-Account Infrastructure</div>
+      <h1>Verified Multilogin Promo Codes &amp; Engineering Toolkit</h1>
+      <p class="lead">
+        Plan isolated agency, e-commerce, and QA workspaces cleanly. Use verified checkout codes below, estimate your workspace architecture, and copy production-ready Python/Playwright Multilogin X API scripts.
+      </p>
+
+      <div class="promo-grid">
+        <article class="promo-card">
+          <div>
+            <div class="promo-meta">
+              <span class="pill">Multilogin X Plans</span>
+              <span style="font-size:12.5px;color:var(--muted);">New Workspaces</span>
+            </div>
+            <h2 class="promo-title">Multilogin X Verified Promo Code</h2>
+            <p class="promo-desc">Enter at checkout on new Multilogin X plans. Discount rate varies by active campaign — verify live total before payment.</p>
+          </div>
+          <div class="code-row">
+            <span class="code-val" id="code-saas50">SAAS50</span>
+            <button class="btn-copy" onclick="copyCode('SAAS50', this)">Copy SAAS50</button>
+          </div>
+        </article>
+
+        <article class="promo-card amber">
+          <div>
+            <div class="promo-meta">
+              <span class="pill">Multilogin Cloud Phone</span>
+              <span style="font-size:12.5px;color:var(--muted);">Mobile Environments</span>
+            </div>
+            <h2 class="promo-title">Cloud Phone Verified Promo Code</h2>
+            <p class="promo-desc">Enter at checkout for Multilogin Cloud Phone environments. Live promotional discount applies directly in your cart.</p>
+          </div>
+          <div class="code-row">
+            <span class="code-val" id="code-min50">MIN50</span>
+            <button class="btn-copy" onclick="copyCode('MIN50', this)">Copy MIN50</button>
+          </div>
+        </article>
+      </div>
+
+      <div class="hero-actions">
+        <a class="btn-outline" href="./multilogin-x-4-layer-account-isolation-playbook.pdf" target="_blank">Download 6-Slide Isolation Playbook (PDF)</a>
+        <a class="btn-outline" href="https://github.com/stackisolate/multilogin-x-playwright-starter" target="_blank" rel="noopener">GitHub Playwright Starter Repo</a>
+        <a class="btn-outline" href="https://colab.research.google.com/github/stackisolate/multilogin-x-playwright-starter/blob/main/multilogin_x_api_diagnostics.ipynb" target="_blank" rel="noopener">Run API Check in Google Colab</a>
+      </div>
+    </section>
+
+    <!-- TOOL 1: WORKSPACE & PROXY ESTIMATOR -->
+    <section class="block" id="estimator">
+      <div class="sec-head">
+        <div class="sec-tag">Interactive Tool 01</div>
+        <h2>Multilogin Workspace &amp; Proxy Sizing Estimator</h2>
+        <p>Estimate the workspace architecture, proxy allocation, and recommended checkout code based on your active browser profiles and team structure.</p>
+      </div>
+
+      <div class="panel grid-2">
+        <div>
+          <div class="control">
+            <div class="control-label">
+              <span>Isolated Browser Profiles Needed</span>
+              <span class="val" id="val-profiles">50 profiles</span>
+            </div>
+            <input type="range" id="inp-profiles" min="10" max="1000" step="10" value="50" oninput="updateEstimator()" />
+          </div>
+
+          <div class="control">
+            <div class="control-label">
+              <span>Team Operators / Seats</span>
+              <span class="val" id="val-seats">3 seats</span>
+            </div>
+            <input type="range" id="inp-seats" min="1" max="20" step="1" value="3" oninput="updateEstimator()" />
+          </div>
+
+          <div class="control">
+            <div class="control-label">
+              <span>Estimated Monthly Proxy Traffic</span>
+              <span class="val" id="val-proxy">15 GB / mo</span>
+            </div>
+            <input type="range" id="inp-proxy" min="1" max="100" step="1" value="15" oninput="updateEstimator()" />
+          </div>
+
+          <div class="control" style="margin-bottom:0;">
+            <div class="control-label"><span>Primary Workload Type</span></div>
+            <div class="toggle-row" id="workload-chips">
+              <button class="chip active" data-type="agency" onclick="setWorkload('agency', this)">Agency / Multi-Client</button>
+              <button class="chip" data-type="ecom" onclick="setWorkload('ecom', this)">Multi-Store E-Commerce</button>
+              <button class="chip" data-type="qa" onclick="setWorkload('qa', this)">Playwright QA / API</button>
+              <button class="chip" data-type="mobile" onclick="setWorkload('mobile', this)">Mobile / Cloud Phone</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="result-box">
+          <div>
+            <div style="font-size:12.5px;text-transform:uppercase;letter-spacing:1px;color:var(--muted);font-weight:700;">Recommended Architecture</div>
+            <div class="rec-tier" id="out-tier">Pro / Team Workspace (50–100 Profiles)</div>
+            <p style="font-size:13.5px;color:var(--muted);margin-top:6px;" id="out-note">Cloud-synced isolated folders with role-based permissions and 1-to-1 static ISP proxies.</p>
+          </div>
+
+          <div>
+            <div class="metric-row"><span>Dedicated Proxy Slots</span><strong id="out-proxies">50 static residential/ISP IPs</strong></div>
+            <div class="metric-row"><span>Suggested Automation Stack</span><strong id="out-stack">Python + Playwright + Local API v2</strong></div>
+            <div class="metric-row"><span>Verified Checkout Code</span><strong id="out-code" style="color:#34d399;">SAAS50 (check live rate at checkout)</strong></div>
+          </div>
+
+          <button class="btn-copy" style="width:100%;" id="out-copy-btn" onclick="copyRecommendedCode(this)">Copy Recommended Code (SAAS50)</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- TOOL 2: PLAYWRIGHT / SELENIUM API GENERATOR -->
+    <section class="block" id="api-generator">
+      <div class="sec-head">
+        <div class="sec-tag">Interactive Tool 02</div>
+        <h2>Multilogin X Local API v2 Boilerplate Generator</h2>
+        <p>Select your automation framework and generate a clean, runnable script that starts an isolated profile via Local Launcher API v2 and closes cleanly.</p>
+      </div>
+
+      <div class="panel">
+        <div class="tabs">
+          <button class="tab-btn active" onclick="setLang('playwright-py', this)">Python + Playwright (CDP)</button>
+          <button class="tab-btn" onclick="setLang('selenium-py', this)">Python + Selenium</button>
+          <button class="tab-btn" onclick="setLang('playwright-js', this)">Node.js + Playwright</button>
+          <button class="tab-btn" onclick="setLang('curl', this)">cURL Health Check</button>
+        </div>
+
+        <div class="code-wrap">
+          <button class="copy-code-btn" onclick="copySnippet(this)">Copy Code</button>
+          <pre id="code-output"></pre>
+        </div>
+      </div>
+    </section>
+
+    <!-- TOOL 3: 4-LAYER ISOLATION CHECKLIST -->
+    <section class="block" id="checklist">
+      <div class="sec-head">
+        <div class="sec-tag">Interactive Tool 03</div>
+        <h2>The 4-Layer Account Isolation Audit</h2>
+        <p>Check off the safeguards currently active in your team's workflow to compute your workspace isolation readiness score.</p>
+      </div>
+
+      <div class="panel">
+        <div style="display:flex;justify-content:space-between;align-items:center;">
+          <strong style="font-size:16px;">Workspace Isolation Readiness Score</strong>
+          <strong id="audit-score" style="color:#34d399;font-size:18px;">0% (0 / 8)</strong>
+        </div>
+        <div class="progress-bar-bg"><div class="progress-bar-fill" id="audit-fill"></div></div>
+
+        <div class="check-grid" id="audit-grid">
+          <label class="check-item"><input type="checkbox" onchange="updateAudit()" /><div><strong>1. Single Named Owner</strong><span>Every workspace has one documented accountable owner.</span></div></label>
+          <label class="check-item"><input type="checkbox" onchange="updateAudit()" /><div><strong>2. Role-Based Folder Sharing</strong><span>Operators launch shared profiles without raw root passwords.</span></div></label>
+          <label class="check-item"><input type="checkbox" onchange="updateAudit()" /><div><strong>3. Separate Recovery Vault</strong><span>2FA seeds and backup emails live outside operator browsers.</span></div></label>
+          <label class="check-item"><input type="checkbox" onchange="updateAudit()" /><div><strong>4. 1-to-1 Isolated Profile</strong><span>Zero shared cookies or localStorage across distinct clients/stores.</span></div></label>
+          <label class="check-item"><input type="checkbox" onchange="updateAudit()" /><div><strong>5. Dedicated Static Proxy</strong><span>Each profile binds to one clean static residential/ISP IP.</span></div></label>
+          <label class="check-item"><input type="checkbox" onchange="updateAudit()" /><div><strong>6. Geo &amp; Timezone Alignment</strong><span>Browser timezone and locale match the attached proxy region.</span></div></label>
+          <label class="check-item"><input type="checkbox" onchange="updateAudit()" /><div><strong>7. Automated API Health Check</strong><span>Playwright checks IP and session health without manual opening.</span></div></label>
+          <label class="check-item"><input type="checkbox" onchange="updateAudit()" /><div><strong>8. Mobile App Isolation</strong><span>Mobile workflows run in dedicated Cloud Phone environments.</span></div></label>
+        </div>
+      </div>
+    </section>
+
+    <!-- HOW TO APPLY -->
+    <section class="block" id="how-to">
+      <div class="sec-head">
+        <div class="sec-tag">Checkout Verification</div>
+        <h2>How to Apply SAAS50 or MIN50 Cleanly</h2>
+        <p>Follow these 3 steps to make sure your promotional discount applies cleanly on a new workspace.</p>
+      </div>
+      <div class="steps">
+        <div class="step-card">
+          <div class="step-num">1</div>
+          <h3>Choose Your Plan</h3>
+          <p>Select a new Multilogin X workspace tier (use <strong>SAAS50</strong>) or a Cloud Phone plan (use <strong>MIN50</strong>) matching your profile count.</p>
+        </div>
+        <div class="step-card">
+          <div class="step-num">2</div>
+          <h3>Apply Code at Checkout</h3>
+          <p>Paste the verified promo code in the promo/coupon field on the Multilogin checkout screen and click Apply.</p>
+        </div>
+        <div class="step-card">
+          <div class="step-num">3</div>
+          <h3>Verify Live Total &amp; Request Support</h3>
+          <p>Confirm the live discount is applied before paying. Message me on LinkedIn if you want complimentary Playwright/Python API setup templates.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="block" id="faq">
+      <div class="sec-head">
+        <div class="sec-tag">Frequently Asked Questions</div>
+        <h2>Multilogin Promo Codes &amp; Technical Setup FAQ</h2>
+      </div>
+      <details class="faq" open>
+        <summary>What is the difference between promo code SAAS50 and MIN50?</summary>
+        <p>Use <strong>SAAS50</strong> when subscribing to a new <strong>Multilogin X</strong> browser automation plan, and use <strong>MIN50</strong> when purchasing <strong>Multilogin Cloud Phone</strong> plans. Both are verified checkout codes for new workspaces.</p>
+      </details>
+      <details class="faq">
+        <summary>Why is a fixed percentage discount not hardcoded on this page?</summary>
+        <p>Multilogin periodically adjusts promotional discount values across standard and seasonal campaigns. Rather than displaying an outdated percentage, we show the verified active codes and advise confirming the exact live discount on the checkout screen prior to payment.</p>
+      </details>
+      <details class="faq">
+        <summary>Can I automate Multilogin X with Playwright or Selenium?</summary>
+        <p>Yes. Multilogin X exposes a Local Launcher API (v2) that starts isolated profiles and returns a local Chrome DevTools Protocol (CDP) or WebDriver port. Use the interactive generator above or clone our <a href="https://github.com/stackisolate/multilogin-x-playwright-starter" style="color:#34d399;text-decoration:underline;">GitHub starter repository</a>.</p>
+      </details>
+      <details class="faq">
+        <summary>Are you an official partner or representative of Multilogin?</summary>
+        <p>No. StackIsolate (maintained by Vuong Le) is an independent engineering resource and independent affiliate partner of Multilogin, not an official representative or reseller.</p>
+      </details>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <div class="logo" style="margin-bottom:8px;">
+            <span class="logo-mark">SI</span>
+            <span>StackIsolate</span>
+          </div>
+          <p style="max-width:420px;">Maintained by <strong style="color:#e2e8f0;">Vuong Le</strong> — Browser Automation &amp; Multi-Account Infrastructure Engineer (Python, Playwright, Multilogin X API).</p>
+        </div>
+        <div class="footer-links">
+          <a href="https://www.linkedin.com/in/antidetect-promo-code/" target="_blank" rel="noopener">LinkedIn Profile</a>
+          <a href="https://www.linkedin.com/newsletters/antidetect-deals-codes-7488582864951943169/" target="_blank" rel="noopener">Antidetect Deals Newsletter</a>
+          <a href="https://www.linkedin.com/company/saasverdict/" target="_blank" rel="noopener">SaaS Verdict Page</a>
+          <a href="https://github.com/stackisolate" target="_blank" rel="noopener">GitHub</a>
+          <a href="https://github.com/stackisolate/multilogin-x-playwright-starter" target="_blank" rel="noopener">Playwright Starter Repo</a>
+        </div>
+      </div>
+
+      <div class="disclosure-box">
+        <strong>Independent Affiliate Disclosure:</strong> StackIsolate is an independent publisher and affiliate partner of Multilogin. We are not Multilogin, an official representative, or an official reseller. We may earn a commission at no extra cost to you when you purchase a subscription using our links or promo codes (<code>SAAS50</code>, <code>MIN50</code>). Always verify current pricing and live promotional rates directly on the Multilogin checkout page, and use browser isolation tools strictly in compliance with applicable laws and platform terms.
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    let currentWorkload = 'agency';
+    let currentRecCode = 'SAAS50';
+
+    function copyCode(code, btn) {
+      navigator.clipboard.writeText(code).then(() => {
+        const orig = btn.textContent;
+        btn.textContent = 'Copied ' + code + ' ✓';
+        setTimeout(() => btn.textContent = orig, 1800);
+      });
+    }
+
+    function copyRecommendedCode(btn) {
+      copyCode(currentRecCode, btn);
+    }
+
+    function setWorkload(type, el) {
+      currentWorkload = type;
+      document.querySelectorAll('#workload-chips .chip').forEach(c => c.classList.remove('active'));
+      el.classList.add('active');
+      updateEstimator();
+    }
+
+    function updateEstimator() {
+      const profiles = parseInt(document.getElementById('inp-profiles').value, 10);
+      const seats = parseInt(document.getElementById('inp-seats').value, 10);
+      const proxyGb = parseInt(document.getElementById('inp-proxy').value, 10);
+
+      document.getElementById('val-profiles').textContent = profiles + ' profiles';
+      document.getElementById('val-seats').textContent = seats + (seats === 1 ? ' seat' : ' seats');
+      document.getElementById('val-proxy').textContent = proxyGb + ' GB / mo';
+
+      let tier = 'Starter / Solo Workspace';
+      let note = 'Ideal for focused workflows with 1-to-1 static ISP proxies and cloud profile sync.';
+      let stack = 'Multilogin X Desktop + Manual Handoff SOP';
+      currentRecCode = 'SAAS50';
+
+      if (currentWorkload === 'mobile') {
+        tier = 'Multilogin Cloud Phone Environment';
+        note = 'Dedicated isolated Android cloud environments with matched mobile/residential proxies.';
+        stack = 'Multilogin Cloud Phone + Mobile Proxy Routing';
+        currentRecCode = 'MIN50';
+      } else if (profiles <= 20 && seats <= 2) {
+        tier = 'Pro 10–50 Profile Workspace';
+        stack = currentWorkload === 'qa' ? 'Python + Playwright + Local API v2' : 'Multilogin X Cloud Sync + 1-to-1 ISP Proxy';
+      } else if (profiles <= 100) {
+        tier = 'Pro / Team Workspace (50–100 Profiles)';
+        note = 'Role-based workspace folders across ' + seats + ' operators with clean proxy mapping.';
+        stack = 'Python + Playwright + Local API v2';
+      } else if (profiles <= 300) {
+        tier = 'Business Workspace (100–300 Profiles)';
+        note = 'Multi-team folder governance, automated Playwright QA checks, and dedicated proxy pool.';
+        stack = 'Playwright CDP Fleet + CI Health Checks';
+      } else {
+        tier = 'Custom / Scale Infrastructure (300+ Profiles)';
+        note = 'High-concurrency API orchestration, dedicated static IP blocks, and strict 4-layer isolation.';
+        stack = 'Distributed Playwright Workers + Multilogin X API v2';
+      }
+
+      document.getElementById('out-tier').textContent = tier;
+      document.getElementById('out-note').textContent = note;
+      document.getElementById('out-proxies').textContent = profiles + ' dedicated static IPs (~' + proxyGb + ' GB/mo)';
+      document.getElementById('out-stack').textContent = stack;
+      document.getElementById('out-code').textContent = currentRecCode + ' (check live rate at checkout)';
+      document.getElementById('out-copy-btn').textContent = 'Copy Recommended Code (' + currentRecCode + ')';
+    }
+
+    const snippets = {
+      'playwright-py': `# Multilogin X Local API v2 + Playwright (Python)
+# Verified Checkout Codes: SAAS50 (Multilogin X) | MIN50 (Cloud Phone)
+import os, requests
+from playwright.sync_api import sync_playwright
+
+MLX_URL = "https://launcher.mlx.yt:45001/api/v2"
+TOKEN = os.getenv("MLX_TOKEN", "YOUR_BEARER_TOKEN")
+FOLDER_ID = os.getenv("MLX_FOLDER_ID", "YOUR_FOLDER_ID")
+PROFILE_ID = os.getenv("MLX_PROFILE_ID", "YOUR_PROFILE_ID")
+
+resp = requests.get(
+    f"{MLX_URL}/profile/f/{FOLDER_ID}/p/{PROFILE_ID}/start?automation_type=playwright&headless_mode=false",
+    headers={"Authorization": f"Bearer {TOKEN}", "Accept": "application/json"},
+    timeout=30,
+)
+resp.raise_for_status()
+port = resp.json()["data"]["port"]
+
+try:
+    with sync_playwright() as p:
+        browser = p.chromium.connect_over_cdp(f"http://127.0.0.1:{port}")
+        page = browser.contexts[0].pages[0]
+        page.goto("https://httpbin.org/ip", wait_until="domcontentloaded")
+        print("Active Workspace IP:", page.inner_text("body").strip())
+        browser.close()
+finally:
+    requests.get(f"{MLX_URL}/profile/stop/p/{PROFILE_ID}", headers={"Authorization": f"Bearer {TOKEN}"})`,
+
+      'selenium-py': `# Multilogin X Local API v2 + Selenium (Python)
+# Verified Checkout Codes: SAAS50 (Multilogin X) | MIN50 (Cloud Phone)
+import os, requests
+from selenium import webdriver
+from selenium.webdriver.chrome.options import Options
+
+MLX_URL = "https://launcher.mlx.yt:45001/api/v2"
+TOKEN = os.getenv("MLX_TOKEN", "YOUR_BEARER_TOKEN")
+FOLDER_ID = os.getenv("MLX_FOLDER_ID", "YOUR_FOLDER_ID")
+PROFILE_ID = os.getenv("MLX_PROFILE_ID", "YOUR_PROFILE_ID")
+
+resp = requests.get(
+    f"{MLX_URL}/profile/f/{FOLDER_ID}/p/{PROFILE_ID}/start?automation_type=selenium&headless_mode=false",
+    headers={"Authorization": f"Bearer {TOKEN}"},
+    timeout=30,
+)
+port = resp.json()["data"]["port"]
+
+opts = Options()
+opts.debugger_address = f"127.0.0.1:{port}"
+driver = webdriver.Chrome(options=opts)
+try:
+    driver.get("https://httpbin.org/ip")
+    print(driver.page_source)
+finally:
+    driver.quit()
+    requests.get(f"{MLX_URL}/profile/stop/p/{PROFILE_ID}", headers={"Authorization": f"Bearer {TOKEN}"})`,
+
+      'playwright-js': `// Multilogin X Local API v2 + Playwright (Node.js)
+// Verified Checkout Codes: SAAS50 (Multilogin X) | MIN50 (Cloud Phone)
+import { chromium } from "playwright";
+
+const MLX_URL = "https://launcher.mlx.yt:45001/api/v2";
+const { MLX_TOKEN, MLX_FOLDER_ID, MLX_PROFILE_ID } = process.env;
+
+const res = await fetch(
+  \`\${MLX_URL}/profile/f/\${MLX_FOLDER_ID}/p/\${MLX_PROFILE_ID}/start?automation_type=playwright\`,
+  { headers: { Authorization: \`Bearer \${MLX_TOKEN}\`, Accept: "application/json" } }
+);
+const { data } = await res.json();
+
+const browser = await chromium.connectOverCDP(\`http://127.0.0.1:\${data.port}\`);
+try {
+  const page = browser.contexts()[0].pages()[0];
+  await page.goto("https://httpbin.org/ip", { waitUntil: "domcontentloaded" });
+  console.log("Workspace IP:", await page.innerText("body"));
+} finally {
+  await browser.close();
+  await fetch(\`\${MLX_URL}/profile/stop/p/\${MLX_PROFILE_ID}\`, {
+    headers: { Authorization: \`Bearer \${MLX_TOKEN}\` }
+  });
+}`,
+
+      'curl': `# 1. Start isolated Multilogin X profile via Local Launcher API v2
+curl -X GET "https://launcher.mlx.yt:45001/api/v2/profile/f/$MLX_FOLDER_ID/p/$MLX_PROFILE_ID/start?automation_type=playwright&headless_mode=false" \\
+  -H "Accept: application/json" \\
+  -H "Authorization: Bearer $MLX_TOKEN"
+
+# 2. Gracefully stop profile when QA/reporting check finishes
+curl -X GET "https://launcher.mlx.yt:45001/api/v2/profile/stop/p/$MLX_PROFILE_ID" \\
+  -H "Authorization: Bearer $MLX_TOKEN"`
+    };
+
+    function setLang(key, btn) {
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      document.getElementById('code-output').textContent = snippets[key];
+    }
+
+    function copySnippet(btn) {
+      const text = document.getElementById('code-output').textContent;
+      navigator.clipboard.writeText(text).then(() => {
+        btn.textContent = 'Copied ✓';
+        setTimeout(() => btn.textContent = 'Copy Code', 1600);
+      });
+    }
+
+    function updateAudit() {
+      const boxes = document.querySelectorAll('#audit-grid input[type="checkbox"]');
+      const checked = Array.from(boxes).filter(b => b.checked).length;
+      const pct = Math.round((checked / boxes.length) * 100);
+      document.getElementById('audit-score').textContent = `${pct}% (${checked} / ${boxes.length})`;
+      document.getElementById('audit-fill').style.width = pct + '%';
+    }
+
+    // Init
+    updateEstimator();
+    document.getElementById('code-output').textContent = snippets['playwright-py'];
+    updateAudit();
+  </script>
+</body>
+</html>
